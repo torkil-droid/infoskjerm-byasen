@@ -2619,7 +2619,7 @@ window.Skjerm=(function(){
     {d:"2026-11-30",t:"17.30",title:"Soul Kids",note:"Øvelse",place:"Kirkerommet",cat:"barn"},
     {d:"2026-11-29",t:"11.00",title:"Gudstjeneste for liten og stor",note:"1. søndag i advent",place:"Byåsen kirke",cat:"gud",alsoBarn:true,jul:true},
     {d:"2026-12-05",t:"14.00",title:"Menighetens julemiddag",note:"Med underholdning",place:"Menighetssalen",cat:"mote"},
-    {d:"2026-12-06",t:"15.00",title:"Adventsgudstjeneste på Lian",note:"Julemagi på Lian gård",place:"Julemagi på Lian gård",cat:"gud",feat:true,id:"lian",jul:true,
+    {d:"2026-12-06",t:"15.00",title:"Adventsgudstjeneste på Lian",note:"Julemagi på Lian gård",place:"Julemagi på Lian gård",cat:"gud",alsoBarn:true,feat:true,id:"lian",jul:true,
       lead:"Gudstjeneste inne, og juletregang ute etterpå. Prest er Maren Græsli Evensen.",art:"skog",relieff:"krystall",pynt:"advent"},
     // Overstyrt: kalenderen sier Byåsen kirke i stedsfeltet og lar seg ikke rette. Stedet er Selsbakk menighetshus (stabsmøtet 18.11).
     {d:"2026-12-06",t:"17.00",title:"Adventssamling med julegrantenning",place:"Selsbakk menighetshus",cat:"mote",alsoBarn:true},
@@ -2903,7 +2903,7 @@ window.Skjerm=(function(){
     var x=dt(e),n=dayDiff(x,now),tag=n<=0?'<span class="tag">I dag</span>':n===1?'<span class="tag">I morgen</span>':'';
     var k=farge&&CAT[e.cat]?CAT[e.cat]:null;
     return '<li'+(k?' style="--c:'+(k.cat==="barn"||e.cat==="barn"?"#b37a00":k.c)+'"':'')+'><span class="num">'+x.getDate()+'</span><span class="wd">'+DAYS[x.getDay()]+'<span>'+MON[x.getMonth()]+'</span></span><div class="what"><h3>'+
-      esc(e.title)+tag+'</h3><p><b>kl. '+esc(e.tt||e.t)+'</b>'+esc([e.note,hjemme(e.place)?"":e.place].filter(Boolean).map(function(x){return " · "+x;}).join(""))+'</p></div></li>';
+      esc(e.title)+tag+'</h3><p><b>kl. '+esc(e.tt||e.t)+'</b>'+esc([e.note,hjemme(e.place)||e.place===e.note?"":e.place].filter(Boolean).map(function(x){return " · "+x;}).join(""))+'</p></div></li>';
   }
   function listSlide(name,sub,c,on,items,extra,now,farge,tom){
     if(!items.length&&!tom) return "";
