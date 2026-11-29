@@ -69,6 +69,8 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
   background:radial-gradient(circle at 86% 4%,rgba(255,255,255,.15) 0 calc(19*var(--u)),transparent calc(19.1*var(--u))),
              radial-gradient(circle at 104% 108%,rgba(0,0,0,.16) 0 calc(30*var(--u)),transparent calc(30.1*var(--u))),var(--c)}
 .feat .main{flex:1;display:flex;flex-direction:column}
+/* Tekstkolonnen får aldri skyve bildet, datoen eller QR-koden ut av plakaten (29. november 2026). For lange ord krympes av tilpass() i motor.js. */
+.slide .main{min-width:0}
 .chip{display:inline-block;background:#fff;color:var(--ink);font-size:calc(1.25*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:calc(10*var(--u));padding:calc(0.35*var(--u)) calc(1.1*var(--u));margin-left:calc(1*var(--u));opacity:1}
 .feat h2{font-family:var(--display);font-weight:700;font-size:calc(7.2*var(--u));line-height:.98;margin:calc(2.4*var(--u)) 0 0;text-wrap:balance}
 .feat .lead{font-size:calc(2.5*var(--u));line-height:1.32;max-width:28em;margin:calc(1.8*var(--u)) 0 0}
@@ -2957,7 +2959,9 @@ window.Skjerm=(function(){
     ord:{tittel:7, totalt:20}, // overskrift ≤ 7 ord, hele plakaten ≤ 20 ord, klokkeslett og tall ikke medregnet (sjekk.js)
     fremhevet:{dager:21, konsertDager:42},   // egen plakat fra 3 uker før, konserter med billettsalg fra 6 uker før
     liste:{                 // samlesider: høyst 5 linjer, 3 uker fram (konserter 6 uker)
-      gud:{antall:5,dager:21}, barn:{antall:5,dager:21}, mote:{antall:5,dager:21}, kons:{antall:5,dager:42}
+      gud:{antall:5,dager:21}, barn:{antall:5,dager:21}, mote:{antall:5,dager:21}, kons:{antall:5,dager:42},
+      // Barn og møteplasser fylles opp til 5 linjer med det neste som kommer, inntil 10 uker fram (Torkil 29. november 2026)
+      fyll:{antall:5,dager:70}
     },
     // Tidskritisk: alt som skjer de neste 8 dagene, og påmeldingsfrister de neste 8 dagene, skal stå i hver runde.
     // Trengs det, kan runden da gå opp til 10 plakater og 120 sekunder. Holder ikke det heller, samles
@@ -2991,8 +2995,16 @@ window.Skjerm=(function(){
     I.kons=up.filter(function(e){return e.cat==="kons";}).filter(within("kons")).slice(0,R.kons.antall);
     // Barn og møteplasser skal alltid ha plass i runden: er det ingenting de neste 3 ukene, vises de neste som kommer.
     var allBarn=up.filter(function(e){return e.cat==="barn"||e.alsoBarn;}), allMote=up.filter(function(e){return e.cat==="mote"||e.alsoMote;});
-    I.barn=allBarn.filter(within("barn")).slice(0,R.barn.antall); if(!I.barn.length) I.barn=allBarn.slice(0,R.barn.antall);
-    I.mote=allMote.filter(within("mote")).slice(0,R.mote.antall); if(!I.mote.length) I.mote=allMote.slice(0,R.mote.antall);
+    // Er det færre enn R.fyll.antall linjer de neste 3 ukene, fylles det på med det neste som kommer (inntil R.fyll.dager fram),
+    // så folk ser for eksempel oppstarten etter jul. Påfyllet tar bare med ting som ikke alt står på lista (samme navn før kolon).
+    var navn=function(e){return e.title.split(":")[0];};
+    var fyllPaa=function(alle,k){
+      var L=alle.filter(within(k)).slice(0,R[k].antall), har={};
+      L.forEach(function(e){har[navn(e)]=1;});
+      alle.forEach(function(e){ if(L.length<R.fyll.antall&&L.indexOf(e)<0&&!har[navn(e)]&&days(e)<=R.fyll.dager){L.push(e);har[navn(e)]=1;} });
+      return L.length?L:alle.slice(0,R[k].antall);
+    };
+    I.barn=fyllPaa(allBarn,"barn"); I.mote=fyllPaa(allMote,"mote");
     var kqr=I.kons.length?qr("https://www.hoopla.no"):"";
     S.gud=listSlide(gName,gSub,gC,null,I.gud,gExtra,now);
     S.barn=listSlide(CAT.barn.name,CAT.barn.sub,CAT.barn.c,CAT.barn.on,I.barn,'<div class="art barn">'+ART.barn()+'</div>',now);
@@ -3158,7 +3170,30 @@ window.Skjerm=(function(){
       .sort(function(a,b){return dt(a)-dt(b);}).map(function(e){return {d:e.d,t:e.t,title:e.title,cat:e.cat};});
   }
 
-  return {build:build,stilleSide:stilleSide,slide:slide,nextText:nextText,hast:hast,dLong:dLong,nokler:nokler,plan:plan,info:info,hastPlakat:hastPlakat,kommende:kommende};
+  // Tilpasning: en overskrift med et langt ord («Trondheimsolistene») kan bli bredere enn kolonnen sin.
+  // Da krympes skriften til ordet får plass, ned til TILPASS.minst av vanlig størrelse.
+  // Skjermen i våpenhuset tegner overskriftene bredere enn en vanlig nettleser, så dette må måles der plakaten vises.
+  // Kjører av seg selv på alle sidene (skjermen, gjennomgangssiden, plakatoversikten) hver gang en plakat tegnes.
+  var TILPASS={minst:0.6,steg:0.03};
+  function tilpass(rot){
+    var hs=(rot||document).querySelectorAll(".stage .slide h2");
+    for(var i=0;i<hs.length;i++){
+      var h=hs[i]; h.style.fontSize="";
+      if(!h.clientWidth) continue;
+      var full=parseFloat(getComputedStyle(h).fontSize), f=1;
+      while(h.scrollWidth>h.clientWidth+1&&f-TILPASS.steg>=TILPASS.minst-1e-9){f-=TILPASS.steg;h.style.fontSize=(full*f)+"px";}
+    }
+  }
+  if(typeof document!=="undefined"&&typeof window!=="undefined"){
+    var venter=0, kjor=function(){ if(venter) return; venter=setTimeout(function(){venter=0;tilpass();},0); };
+    if(window.MutationObserver) new MutationObserver(function(m){
+      for(var i=0;i<m.length;i++) if(m[i].type==="childList"&&m[i].addedNodes.length){kjor();return;}
+    }).observe(document.documentElement,{childList:true,subtree:true});
+    window.addEventListener("resize",kjor); window.addEventListener("load",kjor);
+    if(document.fonts&&document.fonts.ready&&document.fonts.ready.then) document.fonts.ready.then(kjor);
+  }
+
+  return {build:build,stilleSide:stilleSide,slide:slide,nextText:nextText,hast:hast,dLong:dLong,nokler:nokler,plan:plan,info:info,hastPlakat:hastPlakat,kommende:kommende,tilpass:tilpass};
 })();
 
 </script>
