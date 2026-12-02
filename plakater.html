@@ -2673,6 +2673,11 @@ window.Skjerm=(function(){
     // Ingrid 22.11: teaser for juletrefesten, tidligst på skjermen 6. desember. Godkjent på stabsmøtet 25.11.
     {d:"2027-01-10",t:"11.00",title:"Juletrefest for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true,feat:true,id:"juletrefest",art:"jul",pynt:"gaver",
       lead:"For hele familien: juletregang, poser til barna og de hellige tre kongene.",hint:"Gudstjeneste. Velkommen!"},
+    // Ingrid 1.12: egen promotering med bilde og hennes tekst, på skjermen fra 12. desember. Utkast til stabsmøtet 2.12.
+    // dager: egen horisont for denne plakaten (standard er REGLER.fremhevet.dager).
+    {d:"2027-01-10",t:"11.00",title:"Juletrefest for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true,feat:true,id:"juletrefest-bilde",utkast:true,erstatter:"juletrefest",dager:29,
+      lead:"Juletregang, hellige tre konger og poser til barna. Gammeldags julestemning for hele familien.",
+      img:"bilder/juletrefest.jpg",credit:"Foto: Byåsen menighet"},
     // Stabsmøtet 25.11: flygelkonserten skal med, og få egen plakat. Plakaten er utkast til stabsmøtet 2.12 har sett den.
     // Kalenderen nevner billetter, men har ingen lenke ennå: legg inn qr: når den kommer.
     {d:"2027-02-09",t:"19.00",title:"Flygelkonsert: Messiaen",place:"Kirkerommet",cat:"kons",feat:true,id:"flygelkonsert",utkast:true,erstatter:"flygelkonsert-rad",
@@ -3044,7 +3049,7 @@ window.Skjerm=(function(){
     var L=lists(now,false), S=L.S, RF=REGLER.fremhevet, RK=REGLER.kritisk;
     var snart=function(d){return (d-now)/864e5<=RK.dager;};
     // Fremhevet: alle som er innenfor horisonten, nærmeste først
-    var FE=E.filter(function(e){return e.feat&&!e.utkast&&dt(e,e.last).getTime()+2*3600e3>now.getTime()&&L.days(e)<=(e.cat==="kons"?RF.konsertDager:RF.dager);})
+    var FE=E.filter(function(e){return e.feat&&!e.utkast&&dt(e,e.last).getTime()+2*3600e3>now.getTime()&&L.days(e)<=(e.dager||(e.cat==="kons"?RF.konsertDager:RF.dager));})
             .sort(function(a,b){return dt(a)-dt(b);});
     // Påmeldinger med frist, nærmeste frist først
     var NA=NOTES.filter(function(n){return !n.utkast&&now>=ymd(n.from)&&now<new Date(ymd(n.until).getTime()+86399e3);})
@@ -3176,7 +3181,7 @@ window.Skjerm=(function(){
   // Data om en plakat til oversikten: tittel, type, dato for arrangementet og om den er utkast
   function info(k){
     var p=k.split(":"), e;
-    if(p[0]==="feat"){e=E.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Egen plakat",dato:dt(e),utkast:!!e.utkast,dager:e.cat==="kons"?REGLER.fremhevet.konsertDager:REGLER.fremhevet.dager};}
+    if(p[0]==="feat"){e=E.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Egen plakat",dato:dt(e),utkast:!!e.utkast,dager:e.dager||(e.cat==="kons"?REGLER.fremhevet.konsertDager:REGLER.fremhevet.dager)};}
     if(p[0]==="note"){e=NOTES.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Påmelding med frist",fra:ymd(e.from),til:ymd(e.until),utkast:!!e.utkast};}
     if(p[0]==="fast"){e=FAST.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Fast innhold",til:e.until?ymd(e.until):null,utkast:!!e.utkast};}
     if(p[0]==="nytt") return {tittel:NEWS.title,type:"Nytt fra misjonsprosjektet",utkast:!!NEWS.utkast};
