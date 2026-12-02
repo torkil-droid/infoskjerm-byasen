@@ -110,7 +110,7 @@ h2.grp{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:upperc
 .badge span{font-size:calc(1.5*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:calc(0.6*var(--u))}
 
 /* Fast innhold: uten dato */
-/* Fargene i malen for fast innhold. Variantene under (.fast.sand osv.) er forslag; hvilken som brukes, står i FASTVARIANT i motor.js. */
+/* Fargene i malen for fast innhold. Varianten (.fast.rose) står lenger ned; hvilken som brukes, står i FASTVARIANT i motor.js. */
 .fast{--fb:var(--ink);--ft:#fff;--fp:#e6e3dc;--fk:#ffb3bd;--fs:#a9a6b0;--fq:transparent;background:var(--fb);color:var(--ft);padding:calc(4.4*var(--u)) calc(5*var(--u));gap:calc(4*var(--u));align-items:center}
 .fast .main{flex:1}
 .fast .kicker{color:var(--fk);opacity:1}
@@ -212,17 +212,12 @@ h2.grp{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:upperc
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .empty{position:absolute;inset:0 0 calc(7*var(--u)) 0;display:flex;align-items:center;justify-content:center;font-size:calc(2.4*var(--u));color:var(--dim)}
 
-/* Forslag til nye farger for fast innhold (stabsmøtet 25. november 2026: malen skal ikke være svart).
-   Bygger på Olavsmerkets farger i Den norske kirkes profil: rød, gul og hvit. */
-.fast.sand{--fb:#f3eee4;--ft:var(--ink);--fp:#3d3b43;--fk:var(--gud);--fs:var(--dim);--fq:#e2dccf;
-  background:radial-gradient(circle at 96% -6%,rgba(200,16,46,.07) 0 calc(21*var(--u)),transparent calc(21.1*var(--u))),var(--fb)}
+/* Farge for fast innhold: lys rosa, valgt på stabsmøtet 2. desember 2026 (malen skal ikke være svart).
+   Bygger på Olavsmerkets farger i Den norske kirkes profil. Brukes når FASTVARIANT i motor.js er "rose". */
 .fast.rose{--fb:#f8e4e1;--ft:var(--ink);--fp:#3d3b43;--fk:#a80d26;--fs:#6b5a5c;--fq:#ecc9c5;
   background:radial-gradient(circle at 96% -6%,rgba(200,16,46,.09) 0 calc(21*var(--u)),transparent calc(21.1*var(--u))),var(--fb)}
-.fast.vin{--fb:#6d1322;--ft:#fff;--fp:#f6e7e3;--fk:#ffd66b;--fs:#e3c3c1;
-  background:radial-gradient(circle at 96% -6%,rgba(255,255,255,.08) 0 calc(21*var(--u)),transparent calc(21.1*var(--u))),
-             radial-gradient(circle at 104% 110%,rgba(0,0,0,.18) 0 calc(28*var(--u)),transparent calc(28.1*var(--u))),var(--fb)}
-.fast.sand .qrbox,.fast.rose .qrbox{box-shadow:0 0 0 calc(0.14*var(--u)) var(--fq)}
-.fast.sand .qrtxt,.fast.rose .qrtxt{color:var(--ink)}
+.fast.rose .qrbox{box-shadow:0 0 0 calc(0.14*var(--u)) var(--fq)}
+.fast.rose .qrtxt{color:var(--ink)}
 
 /* ---- Stillemodus: svart, levende lys, de neste gudstjenestene ---- */
 .stage.stillemodus{background:#0b0a0d}
@@ -2623,11 +2618,11 @@ window.Skjerm=(function(){
       lead:"Gudstjeneste inne, og juletregang ute etterpå. Prest er Maren Græsli Evensen.",art:"skog",relieff:"krystall",pynt:"advent"},
     // Overstyrt: kalenderen sier Byåsen kirke i stedsfeltet og lar seg ikke rette. Stedet er Selsbakk menighetshus (stabsmøtet 18.11).
     {d:"2026-12-06",t:"17.00",title:"Adventssamling med julegrantenning",place:"Selsbakk menighetshus",cat:"mote",alsoBarn:true},
-    {d:"2026-12-06",t:"19.00",title:"Kveldsgudstjeneste",place:"Byåsen kirke",cat:"gud",jul:true},
+    {d:"2026-12-06",t:"19.00",title:"Kveldsgudstjeneste",note:"Kveldsmat",place:"Byåsen kirke",cat:"gud",jul:true},
     {d:"2026-12-07",t:"17.00",title:"Familiekoret, øvelse",place:"Ungdomssalen",cat:"barn"},
-    {d:"2026-12-13",t:"11.00",title:"Vi synger julen inn",note:"Gudstjeneste",place:"Byåsen kirke",cat:"gud",jul:true},
-    {d:"2026-12-24",t:"13.00",tt:"13.00 · 14.30 · 16.00",last:"16.00",title:"Julaftensgudstjenester",note:"Byåsen skolemusikkorps spiller kl. 13.00",place:"Byåsen kirke",cat:"gud",jul:true},
-    {d:"2026-12-25",t:"13.00",title:"Høytidsgudstjeneste",note:"1. juledag",place:"Byåsen kirke",cat:"gud",jul:true},
+    {d:"2026-12-13",t:"11.00",title:"Vi synger julen inn",note:"Byåsen familiekor deltar. Søndagsskole",place:"Byåsen kirke",cat:"gud",jul:true},
+    {d:"2026-12-24",t:"13.00",tt:"13.00 · 14.30 · 16.00",last:"16.00",title:"Julaftensgudstjenester",note:"Skolemusikkorpset kl. 13.00, Eivor Bell synger 14.30 og 16.00",place:"Byåsen kirke",cat:"gud",jul:true},
+    {d:"2026-12-25",t:"13.00",title:"Høytidsgudstjeneste",note:"1. juledag. Sindre Skauge, trompet",place:"Byåsen kirke",cat:"gud",jul:true},
     {d:"2027-01-12",t:"11.30",tt:"11.30–13.30",title:"Åpen kafé",note:"Oppstart etter nyttår",place:"Ungdomssalen",cat:"mote"},
     {d:"2027-01-17",t:"11.00",title:"Gudstjeneste",place:"Byåsen kirke",cat:"gud"},
     {d:"2027-01-19",t:"11.30",title:"Hyggestund: nyttårsfest",note:"Trekkspillmusikk ved Dagfinn Gården",place:"Menighetssalen",cat:"mote"},
@@ -2636,7 +2631,6 @@ window.Skjerm=(function(){
     {d:"2027-02-02",t:"11.30",title:"Hyggestund: «Fra gata til Nordkapp»",note:"Dokumentar på storskjerm",place:"Menighetssalen",cat:"mote"},
     // Nye typer arrangementer fra kalenderen: utkast til stabsmøtet har sagt ja (RUTINER.md, A steg 0).
     {d:"2027-02-07",t:"19.00",title:"Kveldsgudstjeneste med konfirmantdåp",place:"Byåsen kirke",cat:"gud"},
-    {d:"2027-02-09",t:"19.00",title:"Flygelkonsert: Messiaen, «Vingt Regards»",note:"Pianostudenter fra NMH og NTNU",place:"Kirkerommet",cat:"kons",id:"flygelkonsert-rad"},
     {d:"2027-02-14",t:"11.00",title:"Gudstjeneste med konfirmantpresentasjon",place:"Byåsen kirke",cat:"gud"},
     {d:"2027-02-16",t:"11.30",title:"Hyggestund: «Kjærlig hilsen»",note:"Kirsti Kielland forteller fra boken",place:"Menighetssalen",cat:"mote"},
     {d:"2027-02-21",t:"11.00",title:"Gudstjeneste for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true},
@@ -2678,9 +2672,9 @@ window.Skjerm=(function(){
     {d:"2027-01-10",t:"11.00",title:"Juletrefest for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true,feat:true,id:"juletrefest-bilde",utkast:true,erstatter:"juletrefest",dager:29,
       lead:"Juletregang, hellige tre konger og poser til barna. Gammeldags julestemning for hele familien.",
       img:"bilder/juletrefest.jpg",credit:"Foto: Byåsen menighet"},
-    // Stabsmøtet 25.11: flygelkonserten skal med, og få egen plakat. Plakaten er utkast til stabsmøtet 2.12 har sett den.
-    // Kalenderen nevner billetter, men har ingen lenke ennå: legg inn qr: når den kommer.
-    {d:"2027-02-09",t:"19.00",title:"Flygelkonsert: Messiaen",place:"Kirkerommet",cat:"kons",feat:true,id:"flygelkonsert",utkast:true,erstatter:"flygelkonsert-rad",
+    // Stabsmøtet 25.11: flygelkonserten skal med, og få egen plakat. Godkjent på stabsmøtet 2.12 (erstatter linja på konsertsiden).
+    // Kalenderen nevner billetter, men har ingen lenke ennå: legg inn qr: når den kommer. Staben vil ha bilde av kirkas flygel når det sendes inn.
+    {d:"2027-02-09",t:"19.00",title:"Flygelkonsert: Messiaen",place:"Kirkerommet",cat:"kons",feat:true,id:"flygelkonsert",
       lead:"Pianostudenter fra NMH og NTNU spiller hele «Vingt Regards sur l'Enfant-Jésus».",hint:"Billettinformasjon kommer."}
   ];
   // Avlyste arrangementer (avlyst:true) vises ikke noe sted.
@@ -2704,7 +2698,8 @@ window.Skjerm=(function(){
   // Utforming av stillemodus: "" = levende lys (dagens), "rolig" = lite, levende lys nede til venstre og teksten nesten midt på, "uten" = uten lys.
   // Forslag etter innspill 18. november; endres bare etter vedtak på stabsmøtet.
   // Nye forslag etter stabsmøtet 25. november: "skifer" (dempet blågrå) og "sand" (dempet lys sand), begge med oppsettet fra "rolig".
-  var STILLEVARIANT="";
+  // Stabsmøtet 2. desember 2026 valgte "sand".
+  var STILLEVARIANT="sand";
   var STILLEKLASSE={skifer:"rolig skifer",sand:"rolig sand"};
   function tid(s){var a=s.split("T"),d=a[0].split("-"),t=(a[1]||"00:00").split(":");return new Date(+d[0],+d[1]-1,+d[2],+t[0],+t[1]);}
   function stilleAktiv(now){return STILLE.some(function(x){return tid(x.fra)<=now&&now<tid(x.til);});}
@@ -2741,9 +2736,9 @@ window.Skjerm=(function(){
      act:"Påmeldingsliste i menighetssalen, eller kontakt Lin‑Silvia på 418 08 744",art:"middag",relieff:"tre"}
   ];
   // Fast innhold: uten dato. Én per runde, og bare når det er plass.
-  // Fargene i malen: "" = svart (dagens), "sand" = lys sand, "rose" = lys rosa, "vin" = dyp rød. Forslag etter stabsmøtet 25. november 2026;
-  // endres bare etter vedtak. Gjelder også «Nytt fra misjonsprosjektet», som bruker samme mal.
-  var FASTVARIANT="";
+  // Fargen i malen: "rose" = lys rosa, valgt på stabsmøtet 2. desember 2026 ("" = svart, som før).
+  // Endres bare etter vedtak. Gjelder også «Nytt fra misjonsprosjektet», som bruker samme mal.
+  var FASTVARIANT="rose";
   var FAST=[
     {id:"giver",title:"Bli fast giver",text:"Arbeidet i menigheten er avhengig av gaver. Faste givere gir oss stabile og forutsigbare rammer.",
      kicker:"Støttelaget",qr:"https://minpamelding.agrando.no/?skjemaId=2e12e62a-9180-409c-a5a8-700412289220",qrtxt:"Skann for å bli giver"},
@@ -2755,9 +2750,9 @@ window.Skjerm=(function(){
     {id:"samisk",lav:true,until:"2027-01-31",kicker:"Samisk kirkeråd",title:"Samisk konfirmantleir 2027",
      text:"For samiske konfirmanter fra hele landet. 11.–14. februar i Skogn, gratis reise og opphold.",
      img:"bilder/samisk.jpg",credit:"Bilde: Samisk kirkeråd",qr:"https://event.checkin.no/227741/samisk-konfirmantleir-2027",qrtxt:"Meld deg på"},
-    // Ingrid 22.11: verving av frivillige til matutdelingen. Utkast til stabsmøtet 25.11.
-    {id:"matutdeling",utkast:true,kicker:"Bli frivillig",title:"Bli med på matutdelingen",
-     text:"Vi trenger flere hender når vi deler ut mat. Ta kontakt med menighetskontoret.",qrtxt:"Takk for at du vil hjelpe!"}
+    // Ingrid 22.11: verving av frivillige til matutdelingen. Godkjent med ny kontaktlinje på stabsmøtet 2.12.
+    {id:"matutdeling",kicker:"Bli frivillig",title:"Bli med på matutdelingen",
+     text:"Vi trenger flere hender til matutdelingen. Ta kontakt med Lin-Silvia Løkken, mob. 418 08 744, eller menighetskontoret.",qrtxt:"Takk for at du vil hjelpe!"}
   ];
   // Siste nyhetssak fra misjonsprosjektet. Byttes når NMS publiserer en ny.
   var NEWS={published:new Date(2026,9,5),kicker:"Misjonsprosjektet vårt · NMS i Asia",
@@ -3138,7 +3133,7 @@ window.Skjerm=(function(){
 
   // ---- Én bestemt plakat, også utkast. Brukes av forhåndsvisningen i stabsmøtet. ----
   // nøkler: feat:<id> · note:<id> · fast:<id> · nytt · liste:gud|barn|kons|mote · stille[:<variant>]
-  // Fargeforslag vises med en variant bak: fast:<id>:sand, nytt:sand (variantene står ved FASTVARIANT).
+  // Fargeforslag vises med en variant bak: fast:<id>:rose, nytt:rose (variantene står ved FASTVARIANT).
   function vari(v){return v===undefined?undefined:(/^[a-z]+$/.test(v)?v:"");}
   function slide(key,now){
     var p=key.split(":"), e;
