@@ -2670,13 +2670,10 @@ window.Skjerm=(function(){
     {d:"2026-12-12",t:"13.00",title:"Lørdagsskolen 40 år: jubileumskonsert",note:"Gratis",place:"Byåsen kirke",cat:"kons",feat:true,id:"lordagsskolen",relieff:"krystall",
       lead:"Elever fra kulturskolens Lørdagsskolen spiller klassisk musikk. Konsert nummer 1192 i en serie fra 1986.",
       hint:"Gratis. Hjertelig velkommen!",qr:"https://trondheimkulturskole.no/arrangementer/",qrtxt:"Les mer"},
-    // Ingrid 22.11: teaser for juletrefesten, tidligst på skjermen 6. desember. Godkjent på stabsmøtet 25.11.
-    {d:"2027-01-10",t:"11.00",title:"Juletrefest for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true,feat:true,id:"juletrefest",art:"jul",pynt:"gaver",
-      lead:"For hele familien: juletregang, poser til barna og de hellige tre kongene.",hint:"Gudstjeneste. Velkommen!"},
-    // Ingrid 1.12: egen promotering med bilde og hennes tekst, på skjermen fra 12. desember. Utkast til stabsmøtet 2.12.
-    // dager: egen horisont for denne plakaten (standard er REGLER.fremhevet.dager).
-    {d:"2027-01-10",t:"11.00",title:"Juletrefest for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true,feat:true,id:"juletrefest-bilde",utkast:true,erstatter:"juletrefest",dager:29,
-      lead:"Juletregang, hellige tre konger og poser til barna. Gammeldags julestemning for hele familien.",
+    // Ingrid 1.12: egen promotering med bilde. Stabsmøtet 9.12: stabens tekst fra 2.12 ordrett (24 ord, 11 s). Erstatter teaseren
+    // som ble godkjent 25.11. dager:32 = på skjermen fra 9. desember, så juletrefesten ikke faller ut av runden.
+    {d:"2027-01-10",t:"11.00",title:"Juletrefest for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true,feat:true,id:"juletrefest-bilde",dager:32,
+      lead:"Vi går rundt juletreet, og kanskje kommer de tre vise menn på besøk. God, gammeldags julestemning for hele familien.",
       img:"bilder/juletrefest.jpg",credit:"Foto: Byåsen menighet"},
     // Stabsmøtet 25.11: flygelkonserten skal med, og få egen plakat. Godkjent på stabsmøtet 2.12 (erstatter linja på konsertsiden).
     // Kalenderen nevner billetter, men har ingen lenke ennå: legg inn qr: når den kommer. Staben vil ha bilde av kirkas flygel når det sendes inn.
@@ -2989,8 +2986,10 @@ window.Skjerm=(function(){
   var REGLER={
     maks:8,                 // plakater i runden
     maksSek:90,             // lengste runde i sekunder
-    sek:{vanlig:10, lang:12},  // 10 s for en vanlig plakat (≤ 20 ord), 12 s for samlesider, programlister og plakater med QR-kode
-    ord:{tittel:7, totalt:20}, // overskrift ≤ 7 ord, hele plakaten ≤ 20 ord, klokkeslett og tall ikke medregnet (sjekk.js)
+    sek:{vanlig:10, lang:12},  // 10 s for en vanlig plakat, 12 s for samlesider, programlister og plakater med QR-kode
+    // Ord som telles: overskrift og brødtekst. Sted, dato, klokkeslett, tall og kategori telles ikke (Torkil 9. desember 2026).
+    // 20 ord er målet. 21–26 ord gir 1 s ekstra, 27–32 ord 2 s ekstra. Over 32 ord er for langt (sjekk.js).
+    ord:{tittel:7, mal:20, maks:32, perSek:6},
     fremhevet:{dager:21, konsertDager:42},   // egen plakat fra 3 uker før, konserter med billettsalg fra 6 uker før
     liste:{                 // samlesider: høyst 5 linjer, 3 uker fram (konserter 6 uker)
       gud:{antall:5,dager:21}, barn:{antall:5,dager:21}, mote:{antall:5,dager:21}, kons:{antall:5,dager:42},
@@ -3006,7 +3005,21 @@ window.Skjerm=(function(){
     // Samlesider som alltid har plass i runden (gudstjenester er alltid med i tillegg)
     alltid:["barn","mote"]
   };
-  function varighet(h){return /^<section class="slide" |qrbox|class="prog"/.test(h)?REGLER.sek.lang:REGLER.sek.vanlig;}
+  // Ordtelling: overskrift og brødtekst (ikke sted). Klokkeslett og tall telles ikke. Brukes av varighet() og sjekk.js.
+  function ordtall(h){
+    var tell=function(t){return (t.replace(/<[^>]+>/g,' ').match(/[\wæøåÆØÅ«»0-9.–\u2011-]+/g)||[]).filter(function(w){return /[A-Za-zæøåÆØÅ]/.test(w);}).length;};
+    var tittel=(h.match(/<h2>([^<]*)/)||[])[1]||'';
+    var tekst=['<h2>[^<]*','class="lead">[^<]*','<p>[^<]*','class="act">[^<]*','<li><b>[^<]*</b><span>[^<]*']
+      .map(function(r){return (h.match(new RegExp(r,'g'))||[]).join(' ');}).join(' ')
+      .replace(/class="[a-z]+">|<h2>|<p>|<li><b>|<\/b><span>/g,' ');
+    return {tittel:tell(tittel), totalt:tell(tekst)};
+  }
+  // Ekstra sekunder for tekst over målet: 1 s per påbegynte 6 ord over 20, høyst 2 s (32 ord).
+  function ekstraSek(h){
+    var O=REGLER.ord, n=ordtall(h).totalt;
+    return n<=O.mal?0:Math.ceil((Math.min(n,O.maks)-O.mal)/O.perSek);
+  }
+  function varighet(h){return (/^<section class="slide" |qrbox|class="prog"/.test(h)?REGLER.sek.lang:REGLER.sek.vanlig)+ekstraSek(h);}
 
   // ---- Samlesidene for en gitt dato ----
   function lists(now,withDrafts){
@@ -3227,7 +3240,7 @@ window.Skjerm=(function(){
     if(document.fonts&&document.fonts.ready&&document.fonts.ready.then) document.fonts.ready.then(kjor);
   }
 
-  return {build:build,stilleSide:stilleSide,slide:slide,nextText:nextText,hast:hast,dLong:dLong,nokler:nokler,plan:plan,info:info,hastPlakat:hastPlakat,kommende:kommende,tilpass:tilpass};
+  return {ordtall:ordtall,varighet:varighet,regler:REGLER,build:build,stilleSide:stilleSide,slide:slide,nextText:nextText,hast:hast,dLong:dLong,nokler:nokler,plan:plan,info:info,hastPlakat:hastPlakat,kommende:kommende,tilpass:tilpass};
 })();
 
 </script>
