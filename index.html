@@ -173,6 +173,14 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .fast.stort h2{font-size:calc(4.6*var(--u))}
 .fast.medbilde h2{font-size:calc(4.3*var(--u))}
 .fast.medbilde p{font-size:calc(2.4*var(--u))}
+/* Fast innhold med liste (prog) og to bilder (img2) */
+.fast .prog{list-style:none;margin:calc(1.4*var(--u)) 0 0;padding:0;font-size:calc(2.2*var(--u));line-height:1.25;color:var(--ft)}
+.fast .prog li{display:flex;gap:calc(1.2*var(--u));padding:calc(0.35*var(--u)) 0}
+.fast .prog b{flex:0 0 auto;min-width:calc(13.4*var(--u));white-space:nowrap;color:var(--fk);font-weight:800;font-variant-numeric:tabular-nums}
+.fast .toBilder~.main .prog b{min-width:calc(14.6*var(--u))}
+.toBilder{flex:none;display:flex;flex-direction:column;gap:calc(1.2*var(--u))}
+.fast.stort .toBilder .photo.img{width:calc(25*var(--u));height:calc(18.2*var(--u))}
+.fast.stort .toBilder .photo.img img{object-position:50% 50%}
 .fast.medbilde .side{flex-basis:calc(15*var(--u))}
 .fast.medbilde .side .qrbox{width:calc(13*var(--u));height:calc(13*var(--u))}
 
@@ -2729,6 +2737,8 @@ window.Skjerm=(function(){
      act:"Påmeldingsliste i menighetssalen, eller kontakt Lin‑Silvia på 418 08 744",art:"middag",relieff:"tre"}
   ];
   // Fast innhold: uten dato. Én per runde, og bare når det er plass.
+  // Valgfritt: prog (liste med [når,hva], som på egne plakater), img2 (et bilde til, under det første), liten:true (mindre bilde, mer plass til tekst),
+  // hviler:"<id>" (den faste plakaten med denne id-en tar pause så lenge denne vises).
   // Fargen i malen: "rose" = lys rosa, valgt på stabsmøtet 2. desember 2026 ("" = svart, som før).
   // Endres bare etter vedtak. Gjelder også «Nytt fra misjonsprosjektet», som bruker samme mal.
   var FASTVARIANT="rose";
@@ -2745,7 +2755,23 @@ window.Skjerm=(function(){
      img:"bilder/samisk.jpg",credit:"Bilde: Samisk kirkeråd",qr:"https://event.checkin.no/227741/samisk-konfirmantleir-2027",qrtxt:"Meld deg på"},
     // Ingrid 22.11: verving av frivillige til matutdelingen. Godkjent med ny kontaktlinje på stabsmøtet 2.12.
     {id:"matutdeling",kicker:"Bli frivillig",title:"Bli med på matutdelingen",
-     text:"Vi trenger flere hender til matutdelingen. Ta kontakt med Lin-Silvia Løkken, mob. 418 08 744, eller menighetskontoret.",qrtxt:"Takk for at du vil hjelpe!"}
+     text:"Vi trenger flere hender til matutdelingen. Ta kontakt med Lin-Silvia Løkken, mob. 418 08 744, eller menighetskontoret.",qrtxt:"Takk for at du vil hjelpe!"},
+    // Ingrid 14.12: oppstart etter jul, barn og unge. Utkast til stabsmøtet 16.12. Legokafé og KRIK 13+ står ikke i kalenderen våren 2027:
+    // bytt «Dato kommer» når datoene finnes.
+    {id:"oppstart-barn",utkast:true,until:"2027-01-31",kicker:"Barn og unge · oppstart etter jul",title:"Vi starter opp igjen",
+     text:"Kom og bli med, både små og store.",
+     prog:[["12. januar","Babysang og babymassasje"],["31. januar","Søndagsskole"],["Dato kommer","Legokafé"],["Dato kommer","KRIK 13+"]],
+     img:"bilder/babysang.jpg",img2:"bilder/legokafe.jpg",credit:"Foto: Byåsen menighet"},
+    // Ingrid 14.12: oppstart etter jul, åpen kafé og hyggestund sammen. Utkast til stabsmøtet 16.12.
+    {id:"oppstart-mote",utkast:true,until:"2027-01-19",hviler:"kafe",kicker:"Møteplasser · oppstart etter jul",title:"Åpen kafé og hyggestund",
+     text:"Vi møtes hver tirsdag kl. 11.30–13.30. Ta gjerne med en venn!",
+     prog:[["12. januar","Åpen kafé med god mat"],["19. januar","Hyggestund med nyttårsfest"]],
+     img:"bilder/kafe.jpg",credit:"Foto: Byåsen kirke"},
+    // Ingrid 14.12: verving av frivillige til konfirmanttreffet. Utkast til stabsmøtet 16.12. Bildet er klippet fra skjermbildet hun sendte
+    // (kirken.no, tidligere treff) og har lav oppløsning. Ikke bruk detaljer fra fjorårets treff.
+    {id:"konfirmanttreff",utkast:true,until:"2027-02-11",liten:true,kicker:"Bli frivillig · torsdag 11. februar kl. 16.30–18.30",title:"Følg konfirmantene til Nidarosdomen",
+     text:"Konfirmanter fra flere menigheter samles til treff i domen. Vi trenger frivillige som følger smågruppene. Kontakt Sigrid Egtvedt, 994 36000, eller en av de ansatte.",
+     img:"bilder/konfirmanttreff.jpg",credit:"Foto: kirken.no, fra et tidligere treff"}
   ];
   // Siste nyhetssak fra misjonsprosjektet. Byttes når NMS publiserer en ny.
   var NEWS={published:new Date(2026,9,5),kicker:"Misjonsprosjektet vårt · NMS i Asia",
@@ -2959,10 +2985,12 @@ window.Skjerm=(function(){
     var kicker=fa.kicker;
     if(fa.neste){var n=nesteGang(fa.neste,now||new Date());if(!n) return "";kicker="Neste gang "+dLong(dt(n)).toLowerCase()+" kl. "+(n.tt||n.t)+(hjemme(n.place)?"":" · "+n.place);}
     var ph=fa.img?'<div class="photo img"><img src="'+esc(fa.img)+'" alt=""><span class="cred">'+esc(fa.credit||"")+'</span></div>':'';
+    if(fa.img&&fa.img2) ph='<div class="toBilder">'+ph+'<div class="photo img"><img src="'+esc(fa.img2)+'" alt=""></div></div>';
+    var prog=fa.prog?'<ul class="prog">'+fa.prog.map(function(p){return '<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>';}).join("")+'</ul>':'';
     var side=(fa.img&&!fa.qr)?'':(fa.photo&&!fa.img)?'<div class="photo">'+esc(fa.photo)+'</div>':
       '<div class="side">'+(qr(fa.qr)||'<div class="ico">'+icon("heart")+'</div>')+'<div class="qrtxt">'+esc(fa.qrtxt)+'</div></div>';
-    return '<section class="slide fast'+(fa.img?' medbilde':'')+(fa.img&&!fa.qr?' stort':'')+(variant?' '+variant:'')+'">'+ph+'<div class="main"><div class="kicker">'+esc(kicker)+'</div><h2>'+esc(fa.title)+'</h2><p>'+esc(fa.text)+
-      '</p></div>'+side+'</section>';
+    return '<section class="slide fast'+(fa.img?' medbilde':'')+(fa.img&&!fa.qr&&!fa.liten?' stort':'')+(variant?' '+variant:'')+'">'+ph+'<div class="main"><div class="kicker">'+esc(kicker)+'</div><h2>'+esc(fa.title)+'</h2><p>'+esc(fa.text)+'</p>'+prog+
+      '</div>'+side+'</section>';
   }
 
   // ---- Regler for runden. Justeres her. ----
@@ -3100,6 +3128,8 @@ window.Skjerm=(function(){
     }
     // Fast innhold: en ny misjonssak er alene om plassen i 14 dager
     var fast=FAST.filter(function(f){return !f.utkast&&(!f.until||now<new Date(ymd(f.until).getTime()+864e5));});
+    var hviler=fast.map(function(f){return f.hviler;}).filter(Boolean);
+    fast=fast.filter(function(f){return hviler.indexOf(f.id)<0;});
     var fresh=!NEWS.utkast&&dayDiff(now,NEWS.published)<=14;
     // Fast innhold med lav prioritet kommer halvparten så ofte som resten
     var vanlig=[NEWS.utkast?"":newsSlide()].concat(fast.filter(function(f){return !f.lav;}).map(function(f){return fastSlide(f,now);})).filter(Boolean);
