@@ -2779,18 +2779,15 @@ window.Skjerm=(function(){
      img:"bilder/konfirmanttreff.jpg",credit:"Foto: kirken.no, fra et tidligere treff"}
   ];
   // Siste nyhetssak fra misjonsprosjektet. Byttes når NMS publiserer en ny.
-  var NEWS={published:new Date(2026,9,5),kicker:"Misjonsprosjektet vårt · NMS i Asia",
-    title:"Tretti deltakere kartla talentene sine i Yangon",
-    text:"Kurs for fire lutherske kirker i Myanmar, med ny bok på burmesisk.",
-    src:"nms.no · 5. oktober 2026",url:"https://nms.no/nyhet/entusiasme-for-use-your-talents-i-myanmar",
-    img:"nms-bilde.jpg",credit:"Foto: Marieke Rode-Christoffersen / NMS"};
-  // Neste misjonssak som utkast, eller null. Vises bare i forhåndsvisningen (nøkkel «nytt-ny»), mens NEWS står på skjermen.
-  // Godkjent: flytt innholdet til NEWS og sett NEWSNY=null. Avvist: sett NEWSNY=null.
-  var NEWSNY={published:new Date(2026,11,22),kicker:"Misjonsprosjektet vårt · NMS",
+  // En ny sak er alene om plassen for fast innhold i 14 dager. alene:false = går på omgang med resten fra første dag.
+  var NEWS={published:new Date(2026,11,22),kicker:"Misjonsprosjektet vårt · NMS",
     title:"Slik feires jul i fem land",
     text:"I Thailand feirer menighetene hele desember og inviterer nabolaget inn i kirka.",
     src:"nms.no · 22. desember 2026",url:"https://nms.no/nyhet/julefeiring-pa-madagaskar-i-hongkong-mali-thailand-og-brasil",
-    img:"bilder/nms-jul.jpg",credit:"Bilde: nms.no"};
+    img:"bilder/nms-jul.jpg",credit:"Bilde: nms.no",alene:false};
+  // Neste misjonssak som utkast, eller null. Vises bare i forhåndsvisningen (nøkkel «nytt-ny»), mens NEWS står på skjermen.
+  // Godkjent: flytt innholdet til NEWS og sett NEWSNY=null. Avvist: sett NEWSNY=null.
+  var NEWSNY=null;
   var ADVENT=[new Date(2026,10,29),new Date(2026,11,6),new Date(2026,11,13),new Date(2026,11,20)];
   var SEASON=[new Date(2026,10,23),new Date(2026,11,27)];
 
@@ -3143,7 +3140,7 @@ window.Skjerm=(function(){
     var fast=FAST.filter(function(f){return !f.utkast&&(!f.until||now<new Date(ymd(f.until).getTime()+864e5));});
     var hviler=fast.map(function(f){return f.hviler;}).filter(Boolean);
     fast=fast.filter(function(f){return hviler.indexOf(f.id)<0;});
-    var fresh=!NEWS.utkast&&dayDiff(now,NEWS.published)<=14;
+    var fresh=!NEWS.utkast&&NEWS.alene!==false&&dayDiff(now,NEWS.published)<=14;
     // Fast innhold med lav prioritet kommer halvparten så ofte som resten
     var vanlig=[NEWS.utkast?"":newsSlide()].concat(fast.filter(function(f){return !f.lav;}).map(function(f){return fastSlide(f,now);})).filter(Boolean);
     var lav=fast.filter(function(f){return f.lav;}).map(function(f){return fastSlide(f,now);}).filter(Boolean);
