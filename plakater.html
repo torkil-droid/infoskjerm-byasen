@@ -2780,7 +2780,7 @@ window.Skjerm=(function(){
      text:"Vi trenger flere hender til matutdelingen. Ta kontakt med Lin-Silvia Løkken, mob. 418 08 744, eller menighetskontoret.",qrtxt:"Takk for at du vil hjelpe!"},
     // Ingrid 14.12: oppstart etter jul, barn og unge. Godkjent 16.12. Fra kalenderen 17.12: Legokafé 9. januar, og
     // søndagsskolen starter 17. januar (ikke 31.). Rettet etter e-post fra Torkil 18. desember: KRIK 10+ 24. januar (sto KRIK 13+, «Dato kommer»).
-    {id:"oppstart-barn",until:"2027-01-31",kicker:"Barn og unge · oppstart etter jul",title:"Vi starter opp igjen",
+    {id:"oppstart-barn",until:"2027-01-31",hverRunde:true,kicker:"Barn og unge · oppstart etter jul",title:"Vi starter opp igjen",
      text:"Kom og bli med, både små og store.",
      prog:[["9. januar","Legokafé"],["12. januar","Babysang og babymassasje"],["17. januar","Søndagsskole"],["24. januar","KRIK 10+"]],
      img:"bilder/babysang.jpg",img2:"bilder/legokafe.jpg",credit:"Foto: Byåsen menighet"},
@@ -3136,6 +3136,13 @@ window.Skjerm=(function(){
       var alltid=REGLER.alltid.indexOf(k)>=0;
       if(rester[k].length||(alltid&&L.I[k].length)) K[k]={h:S[k],krit:rester[k].some(function(e){return snart(dt(e));}),alltid:alltid};
     });
+    // Fast innhold: det som gjelder nå, uten det som hviler til fordel for et annet
+    var fast=FAST.filter(function(f){return !f.utkast&&(!f.until||now<new Date(ymd(f.until).getTime()+864e5));});
+    var hviler=fast.map(function(f){return f.hviler;}).filter(Boolean);
+    fast=fast.filter(function(f){return hviler.indexOf(f.id)<0;});
+    // hverRunde:true på fast innhold = fast plass i hver runde i stedet for på omgang, også når en ny misjonssak er alene
+    fast.filter(function(f){return f.hverRunde;}).forEach(function(f){var k="fast:"+f.id;K[k]={h:fastSlide(f,now),alltid:true};ekstra.push(k);});
+    fast=fast.filter(function(f){return !f.hverRunde;});
     var orden=["hast"].concat(prioritet).concat(ekstra).filter(function(k){return K[k];});
     var lengde=function(ks){return ks.reduce(function(a,k){return a+varighet(K[k].h);},0);};
     var krit=orden.filter(function(k){return K[k].krit||K[k].alltid;});
@@ -3154,9 +3161,6 @@ window.Skjerm=(function(){
       krit=orden.filter(function(k){return K[k].krit||K[k].alltid;});
     }
     // Fast innhold: en ny misjonssak er alene om plassen i 14 dager
-    var fast=FAST.filter(function(f){return !f.utkast&&(!f.until||now<new Date(ymd(f.until).getTime()+864e5));});
-    var hviler=fast.map(function(f){return f.hviler;}).filter(Boolean);
-    fast=fast.filter(function(f){return hviler.indexOf(f.id)<0;});
     var fresh=!NEWS.utkast&&NEWS.alene!==false&&dayDiff(now,NEWS.published)<=14;
     // Fast innhold med lav prioritet kommer halvparten så ofte som resten
     var vanlig=[NEWS.utkast?"":newsSlide()].concat(fast.filter(function(f){return !f.lav;}).map(function(f){return fastSlide(f,now);})).filter(Boolean);
