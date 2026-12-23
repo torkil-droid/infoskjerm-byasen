@@ -2784,6 +2784,13 @@ window.Skjerm=(function(){
     text:"Kurs for fire lutherske kirker i Myanmar, med ny bok på burmesisk.",
     src:"nms.no · 5. oktober 2026",url:"https://nms.no/nyhet/entusiasme-for-use-your-talents-i-myanmar",
     img:"nms-bilde.jpg",credit:"Foto: Marieke Rode-Christoffersen / NMS"};
+  // Neste misjonssak som utkast, eller null. Vises bare i forhåndsvisningen (nøkkel «nytt-ny»), mens NEWS står på skjermen.
+  // Godkjent: flytt innholdet til NEWS og sett NEWSNY=null. Avvist: sett NEWSNY=null.
+  var NEWSNY={published:new Date(2026,11,22),kicker:"Misjonsprosjektet vårt · NMS",
+    title:"Slik feires jul i fem land",
+    text:"I Thailand feirer menighetene hele desember og inviterer nabolaget inn i kirka.",
+    src:"nms.no · 22. desember 2026",url:"https://nms.no/nyhet/julefeiring-pa-madagaskar-i-hongkong-mali-thailand-og-brasil",
+    img:"bilder/nms-jul.jpg",credit:"Bilde: nms.no"};
   var ADVENT=[new Date(2026,10,29),new Date(2026,11,6),new Date(2026,11,13),new Date(2026,11,20)];
   var SEASON=[new Date(2026,10,23),new Date(2026,11,27)];
 
@@ -2975,12 +2982,13 @@ window.Skjerm=(function(){
     return '<section class="slide note'+(N.art?' medart':'')+'">'+(N.relieff&&ART[N.relieff]?ART[N.relieff]():'')+'<div class="main"><div class="kicker'+(N.nedtelling?' frist':'')+'">'+esc(N.nedtelling?fristTekst(N,left):(N.kicker||"Påmelding"))+'</div><h2>'+esc(N.title)+'</h2><p>'+esc(N.text)+
       '</p><p class="act">'+esc(N.act)+'</p></div>'+(N.art&&ART[N.art]?'<div class="nside"><div class="nart">'+ART[N.art]()+'</div>'+badge+'</div>':badge)+'</section>';
   }
-  function newsSlide(variant){
+  function newsSlide(variant,N){
+    N=N||NEWS;
     variant=variant===undefined?FASTVARIANT:variant;
-    var ph=NEWS.img?'<div class="photo img"><img src="'+esc(NEWS.img)+'" alt=""><span class="cred">'+esc(NEWS.credit||"")+'</span></div>':'<div class="photo">'+esc(NEWS.photo||"")+'</div>';
-    return '<section class="slide fast nytt'+(variant?' '+variant:'')+'">'+ph+'<div class="main"><div class="kicker">'+esc(NEWS.kicker)+
-      '</div><h2>'+esc(NEWS.title)+'</h2><p>'+esc(NEWS.text)+'</p><div class="src">'+esc(NEWS.src)+'</div></div><div class="side">'+
-      (qr(NEWS.url)||'<div class="ico">'+icon("globe")+'</div>')+'<div class="qrtxt">Les hele saken</div></div></section>';
+    var ph=N.img?'<div class="photo img"><img src="'+esc(N.img)+'" alt=""><span class="cred">'+esc(N.credit||"")+'</span></div>':'<div class="photo">'+esc(N.photo||"")+'</div>';
+    return '<section class="slide fast nytt'+(variant?' '+variant:'')+'">'+ph+'<div class="main"><div class="kicker">'+esc(N.kicker)+
+      '</div><h2>'+esc(N.title)+'</h2><p>'+esc(N.text)+'</p><div class="src">'+esc(N.src)+'</div></div><div class="side">'+
+      (qr(N.url)||'<div class="ico">'+icon("globe")+'</div>')+'<div class="qrtxt">Les hele saken</div></div></section>';
   }
   function nesteGang(title,now){
     return E.filter(function(e){return e.title===title&&!e.utkast&&dt(e,e.last).getTime()>now.getTime();})[0];
@@ -3176,7 +3184,7 @@ window.Skjerm=(function(){
   }
 
   // ---- Én bestemt plakat, også utkast. Brukes av forhåndsvisningen i stabsmøtet. ----
-  // nøkler: feat:<id> · note:<id> · fast:<id> · nytt · liste:gud|barn|kons|mote · stille[:<variant>]
+  // nøkler: feat:<id> · note:<id> · fast:<id> · nytt · nytt-ny · liste:gud|barn|kons|mote · stille[:<variant>]
   // Fargeforslag vises med en variant bak: fast:<id>:rose, nytt:rose (variantene står ved FASTVARIANT).
   function vari(v){return v===undefined?undefined:(/^[a-z]+$/.test(v)?v:"");}
   function slide(key,now){
@@ -3185,6 +3193,7 @@ window.Skjerm=(function(){
     if(p[0]==="note"){e=NOTES.filter(function(x){return x.id===p[1];})[0];return e?noteSlide(e,now):"";}
     if(p[0]==="fast"){e=FAST.filter(function(x){return x.id===p[1];})[0];return e?fastSlide(e,now,vari(p[2])):"";}
     if(p[0]==="nytt") return newsSlide(vari(p[1]));
+    if(p[0]==="nytt-ny") return NEWSNY?newsSlide(vari(p[1]),NEWSNY):"";
     if(p[0]==="stille") return stilleSide(now,p[1]||"");
     if(p[0]==="hast"){e=aktivHast(now);return e?hastSlide(e,now):"";}
     if(p[0]==="liste") return lists(now,true).S[p[1]]||"";
@@ -3194,7 +3203,7 @@ window.Skjerm=(function(){
   // Alle plakatnøkler, for sjekk.js
   function nokler(){
     return E.filter(function(e){return e.feat;}).map(function(e){return "feat:"+e.id;})
-      .concat(NOTES.map(function(n){return "note:"+n.id;})).concat(FAST.map(function(f){return "fast:"+f.id;})).concat(["nytt"]).concat(aktivHast(new Date())?["hast"]:[]);
+      .concat(NOTES.map(function(n){return "note:"+n.id;})).concat(FAST.map(function(f){return "fast:"+f.id;})).concat(["nytt"]).concat(NEWSNY?["nytt-ny"]:[]).concat(aktivHast(new Date())?["hast"]:[]);
   }
 
   // ---- Plakatoversikten (plakater.html): hvilke dager hver plakat er med i runden ----
@@ -3224,6 +3233,7 @@ window.Skjerm=(function(){
     if(p[0]==="note"){e=NOTES.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Påmelding med frist",fra:ymd(e.from),til:ymd(e.until),utkast:!!e.utkast};}
     if(p[0]==="fast"){e=FAST.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Fast innhold",til:e.until?ymd(e.until):null,utkast:!!e.utkast};}
     if(p[0]==="nytt") return {tittel:NEWS.title,type:"Nytt fra misjonsprosjektet",utkast:!!NEWS.utkast};
+    if(p[0]==="nytt-ny") return NEWSNY&&{tittel:NEWSNY.title,type:"Nytt fra misjonsprosjektet",utkast:true};
     if(p[0]==="liste") return {tittel:"Samleside: "+CAT[p[1]].name,type:"Samleside",utkast:false};
     return null;
   }
