@@ -6,33 +6,33 @@
 <title>Infoskjerm Byåsen kirke</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<!-- Bygget av bygg.py fra kilde/. Ikke rediger denne fila direkte. -->
+
 <style>
 :root{
-  /* Layout: én 16:9-flate som fyller skjermen. */
-  --u:min(1vw,1.7778vh); /* 1 % av plakatflatens bredde; erstatter cqw som Tizen-nettleseren ikke støtter */
-  --paper:#ffffff;       /* skjermflaten */
+  
+  --u:min(1vw,1.7778vh); 
+  --paper:#ffffff;       
   --ink:#16151a;
   --dim:#5d5b63;
   --rule:#e4e2dd;
-  --gud:#c8102e;         /* gudstjenester: kirkens rødfarge */
-  --kons:#1b1470;        /* konsert og kultur */
-  --barn:#e9a100;        /* barn og familier */
-  --mote:#1f6f5b;        /* møteplasser */
-  --advent:#5b2a86;      /* kirkeårets farge i advent */
+  --gud:#c8102e;         
+  --kons:#1b1470;        
+  --barn:#e9a100;        
+  --mote:#1f6f5b;        
+  --advent:#5b2a86;      
   --display:"Source Serif 4", Georgia, serif;
   --body:"Nunito Sans", "Segoe UI", Arial, sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .wrap{height:100vh;display:flex;align-items:center;justify-content:center}
-/* ---------- Skjermen ---------- */
+
 .stage{position:relative;width:100%;aspect-ratio:16/9;background:var(--paper);color:var(--ink);
   container-type:inline-size;overflow:hidden;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .slide{position:absolute;inset:0 0 calc(7*var(--u)) 0;display:flex;opacity:0;transition:opacity .7s ease;pointer-events:none}
 .slide.on{opacity:1;pointer-events:auto}
 
-/* Samleside */
+
 .panel{flex:0 0 33%;position:relative;background:var(--c);color:var(--on,#fff);padding:calc(4.2*var(--u)) calc(5*var(--u)) calc(4.2*var(--u)) calc(3.4*var(--u));display:flex;flex-direction:column;gap:calc(1.2*var(--u));
   clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
 .panel::before{content:"";position:absolute;right:calc(-9*var(--u));top:calc(-9*var(--u));width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;background:rgba(255,255,255,.13)}
@@ -64,12 +64,12 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .slide.on .rows li:nth-child(4){animation-delay:.24s}.slide.on .rows li:nth-child(5){animation-delay:.32s}
 @keyframes rise{from{opacity:0;transform:translateY(calc(1.2*var(--u)))}to{opacity:1;transform:none}}
 
-/* Fremhevet */
+
 .feat{color:var(--on,#fff);padding:calc(4.4*var(--u)) calc(5*var(--u));gap:calc(4*var(--u));align-items:stretch;
   background:radial-gradient(circle at 86% 4%,rgba(255,255,255,.15) 0 calc(19*var(--u)),transparent calc(19.1*var(--u))),
              radial-gradient(circle at 104% 108%,rgba(0,0,0,.16) 0 calc(30*var(--u)),transparent calc(30.1*var(--u))),var(--c)}
 .feat .main{flex:1;display:flex;flex-direction:column}
-/* Tekstkolonnen får aldri skyve bildet, datoen eller QR-koden ut av plakaten (29. november 2026). For lange ord krympes av tilpass() i motor.js. */
+
 .slide .main{min-width:0}
 .chip{display:inline-block;background:#fff;color:var(--ink);font-size:calc(1.25*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:calc(10*var(--u));padding:calc(0.35*var(--u)) calc(1.1*var(--u));margin-left:calc(1*var(--u));opacity:1}
 .feat h2{font-family:var(--display);font-weight:700;font-size:calc(7.2*var(--u));line-height:.98;margin:calc(2.4*var(--u)) 0 0;text-wrap:balance}
@@ -82,7 +82,7 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .feat .side .qrbox{width:calc(13*var(--u));height:calc(13*var(--u));padding:calc(1*var(--u))}
 .feat .side .qrtxt{font-size:calc(1.3*var(--u));margin-top:calc(0.5*var(--u))}
 
-/* Oppslag: beskjed med frist */
+
 .note{background:#f4f1ea;padding:calc(4.4*var(--u)) calc(5*var(--u));gap:calc(4*var(--u));align-items:center;border-left:calc(1.6*var(--u)) solid var(--gud)}
 .note .main{flex:1}
 .note .kicker{color:var(--gud);opacity:1}
@@ -93,8 +93,8 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .badge b{font-family:var(--display);font-size:calc(8.5*var(--u));line-height:.9;font-variant-numeric:tabular-nums}
 .badge span{font-size:calc(1.5*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:calc(0.6*var(--u))}
 
-/* Fast innhold: uten dato */
-/* Fargene i malen for fast innhold. Varianten (.fast.rose) står lenger ned; hvilken som brukes, står i FASTVARIANT i motor.js. */
+
+
 .fast{--fb:var(--ink);--ft:#fff;--fp:#e6e3dc;--fk:#ffb3bd;--fs:#a9a6b0;--fq:transparent;background:var(--fb);color:var(--ft);padding:calc(4.4*var(--u)) calc(5*var(--u));gap:calc(4*var(--u));align-items:center}
 .fast .main{flex:1}
 .fast .kicker{color:var(--fk);opacity:1}
@@ -113,7 +113,7 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .cred{position:absolute;left:0;right:0;bottom:0;padding:calc(0.5*var(--u)) calc(0.8*var(--u));font-size:calc(1*var(--u));color:#e6e3dc;background:rgba(0,0,0,.55);text-align:left}
 
 
-/* Illustrasjoner: strek i relieff, samme farge som teksten */
+
 .panel .art{position:absolute;left:calc(2.6*var(--u));bottom:calc(2.4*var(--u));opacity:.3}
 .panel .art svg{display:block;width:100%;height:100%}
 .panel .art.mote{width:calc(13*var(--u));height:calc(14.4*var(--u))}
@@ -136,7 +136,7 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .feat.jul .lead{margin-top:calc(1.2*var(--u))}
 .feat.jul h2{margin-top:calc(1.6*var(--u))}
 
-/* Fremhevet med bilde */
+
 .feat.bilde .side{flex:0 0 calc(38*var(--u));align-items:stretch;justify-content:flex-start;text-align:left;gap:calc(2*var(--u))}
 .feat.bilde h2{font-size:calc(6*var(--u))}
 .feat.bilde .lead{font-size:calc(2.3*var(--u))}
@@ -149,7 +149,7 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .feat.bilde .when .qrw{text-align:center}
 .feat.bilde .side .qrbox{width:calc(11*var(--u));height:calc(11*var(--u))}
 
-/* Oppslag med illustrasjon */
+
 .note.medart{gap:calc(3*var(--u))}
 .nside{position:relative;flex:0 0 calc(36*var(--u));color:var(--gud)}
 .nart svg{display:block;width:100%}
@@ -159,21 +159,21 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .nside .badge b.txt{font-size:calc(3.2*var(--u))}
 .nside .badge span{font-size:calc(0.95*var(--u));letter-spacing:.06em;line-height:1.3;margin-top:calc(0.3*var(--u))}
 
-/* Oppslag med relieff i bakgrunnen */
+
 .note .kicker.frist{font-size:calc(2*var(--u));letter-spacing:.02em;text-transform:none;color:var(--gud);font-weight:800}
 .note>.main,.note>.nside{position:relative;z-index:1}
 .art-tre{position:absolute;top:0;bottom:0;right:calc(1*var(--u));width:calc(52*var(--u));pointer-events:none}
 .art-tre svg{display:block;width:100%;height:100%}
 .note .nart circle{fill:#f4f1ea}
 
-/* Fast innhold med bilde */
+
 .fast.medbilde .photo.img{width:calc(27*var(--u));height:calc(21.6*var(--u))}
 .fast.medbilde .photo.img img{object-position:50% 20%}
 .fast.stort .photo.img{width:calc(42*var(--u));height:calc(33.6*var(--u))}
 .fast.stort h2{font-size:calc(4.6*var(--u))}
 .fast.medbilde h2{font-size:calc(4.3*var(--u))}
 .fast.medbilde p{font-size:calc(2.4*var(--u))}
-/* Fast innhold med liste (prog) og to bilder (img2) */
+
 .fast .prog{list-style:none;margin:calc(1.4*var(--u)) 0 0;padding:0;font-size:calc(2.2*var(--u));line-height:1.25;color:var(--ft)}
 .fast .prog li{display:flex;gap:calc(1.2*var(--u));padding:calc(0.35*var(--u)) 0}
 .fast .prog b{flex:0 0 auto;min-width:calc(13.4*var(--u));white-space:nowrap;color:var(--fk);font-weight:800;font-variant-numeric:tabular-nums}
@@ -184,7 +184,7 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .fast.medbilde .side{flex-basis:calc(15*var(--u))}
 .fast.medbilde .side .qrbox{width:calc(13*var(--u));height:calc(13*var(--u))}
 
-/* Fast bunnlinje */
+
 .foot{position:absolute;left:0;right:0;bottom:0;height:calc(7*var(--u));background:var(--ink);color:#fff;display:flex;align-items:center;
   gap:calc(2*var(--u));padding:0 calc(3.4*var(--u));font-size:calc(1.7*var(--u))}
 .foot .lbl{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:calc(1.2*var(--u));color:#ffb3bd;flex:none}
@@ -204,14 +204,13 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .empty{position:absolute;inset:0 0 calc(7*var(--u)) 0;display:flex;align-items:center;justify-content:center;font-size:calc(2.4*var(--u));color:var(--dim)}
 
-/* Farge for fast innhold: lys rosa, valgt på stabsmøtet 2. desember 2026 (malen skal ikke være svart).
-   Bygger på Olavsmerkets farger i Den norske kirkes profil. Brukes når FASTVARIANT i motor.js er "rose". */
+
 .fast.rose{--fb:#f8e4e1;--ft:var(--ink);--fp:#3d3b43;--fk:#a80d26;--fs:#6b5a5c;--fq:#ecc9c5;
   background:radial-gradient(circle at 96% -6%,rgba(200,16,46,.09) 0 calc(21*var(--u)),transparent calc(21.1*var(--u))),var(--fb)}
 .fast.rose .qrbox{box-shadow:0 0 0 calc(0.14*var(--u)) var(--fq)}
 .fast.rose .qrtxt{color:var(--ink)}
 
-/* ---- Stillemodus: svart, levende lys, de neste gudstjenestene ---- */
+
 .stage.stillemodus{background:#0b0a0d}
 .stage.stillemodus .dots,.stage.stillemodus .foot{display:none}
 .stille{position:absolute;inset:0;background:#0b0a0d;color:#e9e4da;display:flex;align-items:center;padding:0 calc(9*var(--u)) 0 calc(14*var(--u));gap:calc(12*var(--u))}
@@ -236,7 +235,7 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
 .stille li{padding:calc(1.6*var(--u)) 0;border-top:1px solid rgba(233,228,218,.14)}
 .stille li b{display:block;font-family:var(--display);font-weight:600;font-size:calc(2.8*var(--u))}
 .stille li span{display:block;color:#a39d92;font-size:calc(2*var(--u));margin-top:calc(.3*var(--u))}
-/* Rolig variant: lite, levende lys nede i venstre hjørne, teksten nesten midt på. Samme lys og tekst som ellers, bare mindre fremtredende lys. */
+
 .stille.rolig{display:block;padding:0}
 .stille.rolig .lys{position:absolute;left:calc(7*var(--u));bottom:calc(8*var(--u));transform:scale(.5);transform-origin:0 100%}
 .stille.rolig .glod{opacity:.8}
@@ -244,13 +243,12 @@ html,body{margin:0;background:#000;font-family:var(--body);overflow:hidden}
     radial-gradient(ellipse at 50% 0,rgba(255,214,150,.6),rgba(255,214,150,0) 40%),
     linear-gradient(90deg,#8f8574 0,#d8cfbe 30%,#efe7d8 52%,#a99e8a 100%)}
 .stille.rolig .tekst{position:absolute;left:50%;top:50%;width:calc(52*var(--u));transform:translate(-27%,-50%)}
-/* «uten»: ingen lys, bare teksten, dempet. */
+
 .stille.uten{background:#08080a;color:#bdb7ac;padding-left:calc(18*var(--u))}
 .stille.uten h2{font-size:calc(3.6*var(--u));color:#cfc9be}
 .stille.uten li b{font-size:calc(2.3*var(--u));color:#bdb7ac}
 .stille.uten li span,.stille.uten .avs{color:#7f7a71}
-/* Forslag etter stabsmøtet 25. november 2026: dempet bakgrunnsfarge som ikke er svart. Samme oppsett som «rolig»
-   (lite lys nede til venstre, teksten nesten midt på). «skifer» = dempet blågrå, «sand» = dempet lys sand. */
+
 .stille.skifer{background:#2b353d;color:#ece7dd}
 .stille.skifer .avs,.stille.skifer li span{color:#aab2b6}
 .stille.skifer li{border-top-color:rgba(236,231,221,.16)}
@@ -2584,15 +2582,7 @@ var qrcode = function() {
 </script>
 
 <script>
-/* Plakatmotoren for infoskjermen i Byåsen kirke.
-   Brukes av både skjermsiden og gjennomgangssiden for stabsmøtet, så forhåndsvisningen
-   alltid er lik det skjermen viser. Endres her, og bygges med bygg.py.
-
-   utkast:true = venter på godkjenning i stabsmøtet. Vises i forhåndsvisningen, ikke på skjermen. */
 window.Skjerm=(function(){
-  // ---- Arrangementslista: den eneste kilden. Sidene er visninger av denne. ----
-  // cat: gud | kons | barn | mote.  feat: egen plakat (id brukes av forhåndsvisningen).  jul: med på sesongsiden.
-  // dobbel:true = den egne plakaten vises to ganger per runde på selve dagen (den andre gangen midt i runden, i stedet for plassen på omgang).
   var E = [
     {d:"2026-11-15",t:"11.00",title:"Gudstjeneste med søndagsskole",place:"Byåsen kirke",cat:"gud"},
     {d:"2026-11-17",t:"10.30",title:"Babymassasje og babysang",note:"Babymassasje 10.30, babysang 11.00",place:"Ungdomssalen",cat:"barn"},
@@ -2607,11 +2597,9 @@ window.Skjerm=(function(){
     {d:"2026-12-05",t:"14.00",title:"Menighetens julemiddag",note:"Med underholdning",place:"Menighetssalen",cat:"mote"},
     {d:"2026-12-06",t:"15.00",title:"Adventsgudstjeneste på Lian",note:"Julemagi på Lian gård",place:"Julemagi på Lian gård",cat:"gud",alsoBarn:true,feat:true,id:"lian",jul:true,
       lead:"Gudstjeneste inne, og juletregang ute etterpå. Prest er Maren Græsli Evensen.",art:"skog",relieff:"krystall",pynt:"advent"},
-    // Overstyrt: kalenderen sier Byåsen kirke i stedsfeltet og lar seg ikke rette. Stedet er Selsbakk menighetshus (stabsmøtet 18.11).
     {d:"2026-12-06",t:"17.00",title:"Adventssamling med julegrantenning",place:"Selsbakk menighetshus",cat:"mote",alsoBarn:true},
     {d:"2026-12-06",t:"19.00",title:"Kveldsgudstjeneste",note:"Kveldsmat",place:"Byåsen kirke",cat:"gud",jul:true},
     {d:"2026-12-07",t:"17.00",title:"Familiekoret, øvelse",place:"Ungdomssalen",cat:"barn"},
-    // Skolegudstjeneste for Byåsen skole 16.12 kl. 09.15 er ikke med: lukket arrangement for skolen (kalenderen 10.12).
     {d:"2026-12-13",t:"11.00",title:"Vi synger julen inn",note:"Byåsen familiekor deltar. Søndagsskole",place:"Byåsen kirke",cat:"gud",jul:true},
     {d:"2026-12-24",t:"13.00",tt:"13.00 · 14.30 · 16.00",last:"16.00",title:"Julaftensgudstjenester",note:"Skolemusikkorpset kl. 13.00, Eyvor Bell synger 14.30 og 16.00",place:"Byåsen kirke",cat:"gud",jul:true},
     {d:"2026-12-25",t:"13.00",title:"Høytidsgudstjeneste",note:"1. juledag. Sindre Skauge, trompet",place:"Byåsen kirke",cat:"gud",jul:true},
@@ -2621,7 +2609,6 @@ window.Skjerm=(function(){
     {d:"2027-02-09",t:"11.30",tt:"11.30–13.30",title:"Åpen kafé",place:"Ungdomssalen",cat:"mote"},
     {d:"2027-02-23",t:"11.30",tt:"11.30–13.30",title:"Åpen kafé",place:"Ungdomssalen",cat:"mote"},
     {d:"2027-03-09",t:"11.30",tt:"11.30–13.30",title:"Åpen kafé",place:"Ungdomssalen",cat:"mote"},
-    // 23. mars 2027 utgår (påske), står slik i kalenderen.
     {d:"2027-04-06",t:"11.30",tt:"11.30–13.30",title:"Åpen kafé",place:"Ungdomssalen",cat:"mote"},
     {d:"2027-04-20",t:"11.30",tt:"11.30–13.30",title:"Åpen kafé",place:"Ungdomssalen",cat:"mote"},
     {d:"2027-01-12",t:"10.30",title:"Babymassasje og babysang",note:"Babymassasje 10.30, babysang 11.00",place:"Ungdomssalen",cat:"barn"},
@@ -2633,7 +2620,6 @@ window.Skjerm=(function(){
     {d:"2027-01-24",t:"11.00",title:"Gudstjeneste med KRIK 10+",place:"Byåsen kirke",cat:"gud"},
     {d:"2027-01-31",t:"11.00",title:"Gudstjeneste med søndagsskole",place:"Byåsen kirke",cat:"gud"},
     {d:"2027-02-02",t:"11.30",title:"Hyggestund: «Fra gata til Nordkapp»",note:"Dokumentar på storskjerm",place:"Menighetssalen",cat:"mote"},
-    // Nye typer arrangementer fra kalenderen: utkast til stabsmøtet har sagt ja (RUTINER.md, A steg 0).
     {d:"2027-02-07",t:"19.00",title:"Kveldsgudstjeneste med konfirmantdåp",place:"Byåsen kirke",cat:"gud"},
     {d:"2027-02-14",t:"11.00",title:"Gudstjeneste med konfirmantpresentasjon",note:"Med søndagsskole",place:"Byåsen kirke",cat:"gud"},
     {d:"2027-02-16",t:"11.30",title:"Hyggestund: «Kjærlig hilsen»",note:"Kirsti Kielland forteller fra boken",place:"Menighetssalen",cat:"mote"},
@@ -2657,10 +2643,6 @@ window.Skjerm=(function(){
     {d:"2027-04-19",t:"17.00",title:"Familiekoret, øvelse",note:"Middag 17.00, øvelse 17.30",place:"Kirkerommet",cat:"barn"},
     {d:"2027-04-25",t:"11.00",title:"Gudstjeneste med søndagsskole",place:"Byåsen kirke",cat:"gud"},
     {d:"2027-04-27",t:"11.30",title:"Hyggestund: brannsikkerhet i hjemmet",note:"Ved Trøndelag brann- og redningstjeneste",place:"Menighetssalen",cat:"mote"},
-
-    // ---- Forslag fra skjerminnboksen. utkast:true til stabsmøtet har godkjent dem. ----
-    // erstatter: id-en til raden eller plakaten forslaget skal erstatte når det godkjennes.
-    // Torkil 20.11: programplakaten to ganger per runde på selve dagen. last:"13.00" holder den på skjermen til kl. 15.00.
     {d:"2026-11-21",t:"11.00",tt:"11.00–15.00",last:"13.00",title:"Julemesse",place:"Byåsen kirke",cat:"mote",feat:true,id:"julemesse",dobbel:true,art:"jul",pynt:"gaver",
       prog:[["11.00","Salget åpner. Kor Læne synger"],["12.15","Byåsen Soul Kids"],["12.30","Grøt"],["13.45","Byåsen familiekor"],["14.30","Trekning av hovedlotteriet"]]},
     {d:"2026-12-04",t:"19.00",title:"Julekonsert med Trondheimsolistene",note:"Solist: Stine Bogsveen",place:"Byåsen kirke, ungdomssalen",cat:"kons",feat:true,id:"julekonsert",relieff:"krystall",
@@ -2669,53 +2651,35 @@ window.Skjerm=(function(){
     {d:"2026-12-08",t:"19.00",title:"Adventskonsert med Byåsen sangkor",note:"150 kr, barn under 16 gratis",place:"Byåsen kirke",cat:"kons",feat:true,id:"adventskonsert",art:"jul",pynt:"advent",
       lead:"Gjester: Byåsen skoleorkester, Harmonien kor og Else Bø. Kafé fra 18.15.",
       hint:"150 kr, barn under 16 gratis."},
-    // Torkil 20.11: romjulstreffet på møteplasser og med egen plakat like før jul. Godkjent på stabsmøtet 25.11 med ny tekst om gaver.
     {d:"2026-12-29",t:"16.00",title:"Romjulstreff",place:"Menighetssalen",cat:"mote",feat:true,id:"romjulstreff",art:"jul",pynt:"bjeller",
       lead:"Vi spiser sammen i romjula. Alle er velkomne!",hint:"Takk for gaver til dekning av matutgiftene."},
     {d:"2026-12-12",t:"13.00",title:"Lørdagsskolen 40 år: jubileumskonsert",note:"Gratis",place:"Byåsen kirke",cat:"kons",feat:true,id:"lordagsskolen",relieff:"krystall",
       lead:"Elever fra kulturskolens Lørdagsskolen spiller klassisk musikk. Konsert nummer 1192 i en serie fra 1986.",
       hint:"Gratis. Hjertelig velkommen!",qr:"https://trondheimkulturskole.no/arrangementer/",qrtxt:"Les mer"},
-    // Ingrid 1.12: egen promotering med bilde. Stabsmøtet 9.12: stabens tekst fra 2.12 ordrett (24 ord, 11 s). Erstatter teaseren
-    // som ble godkjent 25.11. dager:32 = på skjermen fra 9. desember, så juletrefesten ikke faller ut av runden.
     {d:"2027-01-10",t:"11.00",title:"Juletrefest for liten og stor",place:"Byåsen kirke",cat:"gud",alsoBarn:true,feat:true,id:"juletrefest-bilde",dager:32,
       lead:"Vi går rundt juletreet, og kanskje kommer de tre vise menn på besøk. God, gammeldags julestemning for hele familien.",
       img:"bilder/juletrefest.jpg",credit:"Foto: Byåsen menighet"},
-    // Stabsmøtet 25.11: flygelkonserten skal med, og få egen plakat. Godkjent på stabsmøtet 2.12 (erstatter linja på konsertsiden).
-    // Kalenderen nevner billetter, men har ingen lenke ennå: legg inn qr: når den kommer. Staben vil ha bilde av kirkas flygel når det sendes inn.
     {d:"2027-02-09",t:"19.00",title:"Flygelkonsert: Messiaen",place:"Kirkerommet",cat:"kons",feat:true,id:"flygelkonsert",
       lead:"Pianostudenter fra NMH og NTNU spiller hele «Vingt Regards sur l'Enfant-Jésus».",hint:"Billettinformasjon kommer."}
   ];
-  // Avlyste arrangementer (avlyst:true) vises ikke noe sted.
   E=E.filter(function(e){return !e.avlyst;});
 
-  // ---- Hastemelding: erstatter «Neste i kirka»-linja nederst til og med datoen «til». ----
-  // Kun etter e-post fra Torkil, Ingrid eller Maren, se RUTINER.md («D. Hastemelding»). Nyeste aktive vises.
-  // Valgfritt plakat:{kicker ("Avlyst"/"Endret"/"Beskjed"; dagen legges til selv),tittel,tekst,cat,titler} gir i tillegg en egen plakat først i runden: teksten til venstre
-  // og de neste arrangementene for samme målgruppe til høyre (titler: liste med deler av titler som skal tas med).
   var HAST=[
+    
   ];
   function hast(now){
     var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var a=HAST.filter(function(h){return ymd(h.til)>=d&&(!h.fra||ymd(h.fra)<=d);});
     return a.length?a[a.length-1].tekst:"";
   }
-  // ---- Stillemodus ved gravferd: svart side med levende lys og de neste tre gudstjenestene. ----
-  // Slås på med e-post fra Torkil, Ingrid eller Maren (RUTINER.md, «E. Stillemodus»). fra/til: "ÅÅÅÅ-MM-DDTTT:MM".
   var STILLE=[
   ];
-  // Utforming av stillemodus: "" = levende lys (dagens), "rolig" = lite, levende lys nede til venstre og teksten nesten midt på, "uten" = uten lys.
-  // Forslag etter innspill 18. november; endres bare etter vedtak på stabsmøtet.
-  // Nye forslag etter stabsmøtet 25. november: "skifer" (dempet blågrå) og "sand" (dempet lys sand), begge med oppsettet fra "rolig".
-  // Stabsmøtet 2. desember 2026 valgte "sand".
   var STILLEVARIANT="sand";
   var STILLEKLASSE={skifer:"rolig skifer",sand:"rolig sand"};
   function tid(s){var a=s.split("T"),d=a[0].split("-"),t=(a[1]||"00:00").split(":");return new Date(+d[0],+d[1]-1,+d[2],+t[0],+t[1]);}
   function stilleAktiv(now){return STILLE.some(function(x){return tid(x.fra)<=now&&now<tid(x.til);});}
-  // Stedet sløyfes når tittelen allerede nevner det («… på Lian» / «Julemagi på Lian gård»)
   function delerOrd(a,b){var o=a.toLowerCase().split(/[^a-zæøå]+/).filter(function(w){return w.length>=4;});
     return b.toLowerCase().split(/[^a-zæøå]+/).some(function(w){return w.length>=4&&o.indexOf(w)>=0;});}
-  // Rom i Byåsen kirke (kirkerommet, menighetssalen, ungdomssalen …) vises ikke: det er samme inngang.
-  // Bare steder utenfor kirka (Selsbakk, Lian, Shelter, Marken …) skrives ut.
   function hjemme(p){return !p||/^\s*(byåsen kirke|byåsen\s*[-–,]|menighetssal|ungdomssal|kirkerom|møterom|kjeller|foaje|våpenhus)/i.test(p);}
   function stilleSide(now,variant){
     variant=variant===undefined?STILLEVARIANT:variant;
@@ -2736,18 +2700,12 @@ window.Skjerm=(function(){
     barn:{name:"For barn og familier",sub:"Sang, kor og gudstjenester for de minste",c:"var(--barn)",on:"#16151a"},
     mote:{name:"Møteplasser",sub:"Kaffe, prat og fellesskap. Alle er velkomne",c:"var(--mote)"}
   };
-  // Oppslag: beskjeder med frist. Forsvinner når fristen er ute.
   var NOTES=[
     {id:"julemiddag",from:"2026-11-01",until:"2026-11-27",title:"Meld deg på julemiddagen",
      nedtelling:true,
      text:"Lørdag 5. desember kl. 14, 450 kr. Hjertelig velkommen!",
      act:"Påmeldingsliste i menighetssalen, eller kontakt Lin‑Silvia på 418 08 744",art:"middag",relieff:"tre"}
   ];
-  // Fast innhold: uten dato. Én per runde, og bare når det er plass.
-  // Valgfritt: prog (liste med [når,hva], som på egne plakater), img2 (et bilde til, under det første), liten:true (mindre bilde, mer plass til tekst),
-  // hviler:"<id>" (den faste plakaten med denne id-en tar pause så lenge denne vises).
-  // Fargen i malen: "rose" = lys rosa, valgt på stabsmøtet 2. desember 2026 ("" = svart, som før).
-  // Endres bare etter vedtak. Gjelder også «Nytt fra misjonsprosjektet», som bruker samme mal.
   var FASTVARIANT="rose";
   var FAST=[
     {id:"giver",title:"Bli fast giver",text:"Arbeidet i menigheten er avhengig av gaver. Faste givere gir oss stabile og forutsigbare rammer.",
@@ -2760,35 +2718,25 @@ window.Skjerm=(function(){
     {id:"samisk",lav:true,until:"2027-01-31",kicker:"Samisk kirkeråd",title:"Samisk konfirmantleir 2027",
      text:"For samiske konfirmanter fra hele landet. 11.–14. februar i Skogn, gratis reise og opphold.",
      img:"bilder/samisk.jpg",credit:"Bilde: Samisk kirkeråd",qr:"https://event.checkin.no/227741/samisk-konfirmantleir-2027",qrtxt:"Meld deg på"},
-    // Ingrid 22.11: verving av frivillige til matutdelingen. Godkjent med ny kontaktlinje på stabsmøtet 2.12.
     {id:"matutdeling",kicker:"Bli frivillig",title:"Bli med på matutdelingen",
      text:"Vi trenger flere hender til matutdelingen. Ta kontakt med Lin-Silvia Løkken, mob. 418 08 744, eller menighetskontoret.",qrtxt:"Takk for at du vil hjelpe!"},
-    // Ingrid 14.12: oppstart etter jul, barn og unge. Godkjent 16.12. Fra kalenderen 17.12: Legokafé 9. januar, og
-    // søndagsskolen starter 17. januar (ikke 31.). Rettet etter e-post fra Torkil 18. desember: KRIK 10+ 24. januar (sto KRIK 13+, «Dato kommer»).
     {id:"oppstart-barn",until:"2027-01-31",hverRunde:true,kicker:"Barn og unge · oppstart etter jul",title:"Vi starter opp igjen",
      text:"Kom og bli med, både små og store.",
      prog:[["9. januar","Legokafé"],["12. januar","Babysang og babymassasje"],["17. januar","Søndagsskole"],["24. januar","KRIK 10+"]],
      img:"bilder/babysang.jpg",img2:"bilder/legokafe.jpg",credit:"Foto: Byåsen menighet"},
-    // Ingrid 14.12: oppstart etter jul, åpen kafé og hyggestund sammen. Godkjent på stabsmøtet 16.12.
     {id:"oppstart-mote",until:"2027-01-19",hviler:"kafe",kicker:"Møteplasser · oppstart etter jul",title:"Åpen kafé og hyggestund",
      text:"Vi møtes hver tirsdag kl. 11.30–13.30. Ta gjerne med en venn!",
      prog:[["12. januar","Åpen kafé med god mat"],["19. januar","Hyggestund med nyttårsfest"]],
      img:"bilder/kafe.jpg",credit:"Foto: Byåsen kirke"},
-    // Ingrid 14.12: verving av frivillige til konfirmanttreffet. Lagt ut etter stabsmøtet 16.12, se «Åpne saker». Bildet er klippet fra skjermbildet hun sendte
-    // (kirken.no, tidligere treff) og har lav oppløsning. Ikke bruk detaljer fra fjorårets treff.
     {id:"konfirmanttreff",until:"2027-02-11",liten:true,kicker:"Bli frivillig · torsdag 11. februar kl. 16.30–18.30",title:"Følg konfirmantene til Nidarosdomen",
      text:"Konfirmanter fra flere menigheter samles til treff i domen. Vi trenger frivillige til å følge våre konfirmanter i smågrupper. Kontakt undervisningsleder Sigrid Egtvedt, e-post SE754@kirken.no, eller en av de andre ansatte.",
      img:"bilder/konfirmanttreff.jpg",credit:"Foto: kirken.no, fra et tidligere treff"}
   ];
-  // Siste nyhetssak fra misjonsprosjektet. Byttes når NMS publiserer en ny.
-  // En ny sak er alene om plassen for fast innhold i 14 dager. alene:false = går på omgang med resten fra første dag.
   var NEWS={published:new Date(2026,11,22),kicker:"Misjonsprosjektet vårt · NMS",
     title:"Slik feires jul i fem land",
     text:"I Thailand feirer menighetene hele desember og inviterer nabolaget inn i kirka.",
     src:"nms.no · 22. desember 2026",url:"https://nms.no/nyhet/julefeiring-pa-madagaskar-i-hongkong-mali-thailand-og-brasil",
     img:"bilder/nms-jul.jpg",credit:"Bilde: nms.no",alene:false};
-  // Neste misjonssak som utkast, eller null. Vises bare i forhåndsvisningen (nøkkel «nytt-ny»), mens NEWS står på skjermen.
-  // Godkjent: flytt innholdet til NEWS og sett NEWSNY=null. Avvist: sett NEWSNY=null.
   var NEWSNY=null;
   var ADVENT=[new Date(2026,10,29),new Date(2026,11,6),new Date(2026,11,13),new Date(2026,11,20)];
   var SEASON=[new Date(2026,10,23),new Date(2026,11,27)];
@@ -2831,11 +2779,9 @@ window.Skjerm=(function(){
   function ymd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2]);}
 
 
-  // ---- Illustrasjoner. Enkle flate tegninger i profilens farger, laget som SVG i koden. ----
   function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
   function star(x,y,r){return 'M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z';}
   var ART={
-    // Granbar med julekuler langs toppen, og noen stjerner
     jul:function(){
       var r=rnd(11),P=["","",""],bb="",k,x,t,y,sl,ang,j,sd,L,d,px,py,cx;
       for(k=0;k<4;k++){
@@ -2854,7 +2800,6 @@ window.Skjerm=(function(){
       return '<div class="art-top"><svg viewBox="0 0 1000 90" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="3.2">'+
              '<path stroke="rgba(0,0,0,.24)" d="'+P[0]+'"/><path stroke="rgba(0,0,0,.12)" d="'+P[1]+'"/><path stroke="rgba(255,255,255,.14)" d="'+P[2]+'"/></g>'+bb+'</svg></div>';
     },
-    // Gaver og pepperkakehjerte, til julemessa
     gaver:function(){
       var h='M150 108C122 90 108 75 108 60a21 21 0 0 1 42-6a21 21 0 0 1 42 6c0 15-14 30-42 48z';
       return '<svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'+
@@ -2868,7 +2813,6 @@ window.Skjerm=(function(){
         '<path d="M100 50L66 74M100 50l34 24"/><g transform="translate(64 74) rotate(-20)">'+bell+'</g><g transform="translate(136 74) rotate(20)">'+bell+'</g>'+
         '<path d="M100 46c-10-16-30-18-30-6s20 8 30 6zm0 0c10-16 30-18 30-6s-20 8-30 6z"/></svg>';
     },
-    // Granskog i silhuett langs bunnen, til gudstjenesten ute på Lian
     skog:function(){
       var r=rnd(5),h="",x,w,ht,y0=160,k;
       for(x=-20;x<1020;x+=34+r()*30){
@@ -2878,21 +2822,18 @@ window.Skjerm=(function(){
       }
       return '<div class="art-bot"><svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" opacity=".13">'+h+'</g></svg></div>';
     },
-    // Kaffekopp med damp, i strek som relieff
     mote:function(){
       return '<svg viewBox="0 0 72 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
         '<path d="M24 22c-3-4 3-6 0-10s3-6 0-9M34 22c-3-4 3-6 0-10s3-6 0-9M44 22c-3-4 3-6 0-10s3-6 0-9"/>'+
         '<path d="M12 30h44v14a22 22 0 0 1-44 0z"/><path d="M56 34h5a8 8 0 0 1 0 16h-6"/><path d="M4 72h60"/>'+
         '</svg>';
     },
-    // Én stor snøkrystall, ton i ton
     krystall:function(){
       var arm='<path d="M0 0V-92M0-30l-18-16M0-30l18-16M0-58l-14-12M0-58l14-12M0-80l-8-8M0-80l8-8"/>', g="";
       for(var i=0;i<6;i++) g+='<g transform="rotate('+(i*60)+')">'+arm+'</g>';
       return '<div class="art-krystall"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".12">'+g+
         '<circle r="10"/></g></svg></div>';
     },
-    // Adventsstake med fire lys. Lysene som er tent, følger adventssøndagene fram til arrangementet.
     advent:function(e){
       var n=e?ADVENT.filter(function(d){return d<=dt(e);}).length:4, h="";
       for(var k=0;k<4;k++){
@@ -2903,7 +2844,6 @@ window.Skjerm=(function(){
       return '<svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'+h+
         '<path d="M8 136h184M22 136c0 14 10 22 24 22h108c14 0 24-8 24-22"/></svg>';
     },
-    // Ballong og en liten giraff, i strek
     barn:function(){
       return '<svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
         '<ellipse cx="22" cy="20" rx="12" ry="15"/><path d="M22 35l-2 3h4zM22 38c0 10-8 14-4 26s12 14 16 18"/>'+
@@ -2912,7 +2852,6 @@ window.Skjerm=(function(){
         '<circle cx="57" cy="68" r="2.4"/><circle cx="68" cy="71" r="2"/><circle cx="84" cy="44" r="1.8"/>'+
         '</svg>';
     },
-    // Juletre i relieff: samme farge som bakgrunnen, med lys kant oppe og skygge nede
     tre:function(){
       var cx=260, T=[[40,150,74],[104,246,114],[178,346,156],[262,452,200]], f="";
       T.forEach(function(q){f+='M'+cx+' '+q[0]+'L'+(cx+q[2])+' '+q[1]+'Q'+cx+' '+(q[1]+30)+' '+(cx-q[2])+' '+q[1]+'Z';});
@@ -2923,7 +2862,6 @@ window.Skjerm=(function(){
       return '<div class="art-tre"><svg viewBox="0 0 520 492" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+lag(f)+lag(kuler)+
         lag('M'+st.join("L")+'Z')+'</svg></div>';
     },
-    // Varm middagstallerken i strek
     middag:function(){
       return '<svg viewBox="0 0 160 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+
         '<path d="M64 34c-6-7 6-10 0-17s5-10 0-16"/><path d="M80 31c-6-7 6-10 0-17s5-10 0-16"/><path d="M96 34c-6-7 6-10 0-17s5-10 0-16"/>'+
@@ -2934,7 +2872,6 @@ window.Skjerm=(function(){
     }
   };
 
-  // ---- Plakattypene ----
   function row(e,now,farge){
     var x=dt(e),n=dayDiff(x,now),tag=n<=0?'<span class="tag">I dag</span>':n===1?'<span class="tag">I morgen</span>':'';
     var k=farge&&CAT[e.cat]?CAT[e.cat]:null;
@@ -2947,7 +2884,6 @@ window.Skjerm=(function(){
       esc(name)+'</h2><p class="sub">'+esc(sub)+'</p>'+(extra||'')+'</aside><ol class="rows" style="--c:'+(on?'var(--ink)':c)+'">'+
       items.map(function(e){return row(e,now,farge);}).join("")+'</ol></section>';
   }
-  // Hasteplakat: beskjed til venstre, de neste relevante arrangementene til høyre
   function hastSlide(h,now){
     var P=h.plakat, k=CAT[P.cat]||CAT.mote;
     var items=E.filter(function(e){
@@ -3005,32 +2941,20 @@ window.Skjerm=(function(){
       '</div>'+side+'</section>';
   }
 
-  // ---- Regler for runden. Justeres her. ----
-  // Bygger på rapporten «Infoskjerm i våpenhuset: anbefalinger for plakater og karusell» (november 2026).
-  // Rapporten anbefaler 6–8 plakater, 8–12 s hver og en runde på 60–90 s. Vi bruker den øvre grensen.
   var REGLER={
-    maks:8,                 // plakater i runden
-    maksSek:90,             // lengste runde i sekunder
-    sek:{vanlig:10, lang:12},  // 10 s for en vanlig plakat, 12 s for samlesider, programlister og plakater med QR-kode
-    // Ord som telles: overskrift og brødtekst. Sted, dato, klokkeslett, tall og kategori telles ikke (Torkil 9. desember 2026).
-    // 20 ord er målet. 21–26 ord gir 1 s ekstra, 27–32 ord 2 s ekstra. Over 32 ord er for langt (sjekk.js).
+    maks:8,
+    maksSek:90,
+    sek:{vanlig:10, lang:12},
     ord:{tittel:7, mal:20, maks:32, perSek:6},
-    fremhevet:{dager:21, konsertDager:42},   // egen plakat fra 3 uker før, konserter med billettsalg fra 6 uker før
-    liste:{                 // samlesider: høyst 5 linjer, 3 uker fram (konserter 6 uker)
+    fremhevet:{dager:21, konsertDager:42},
+    liste:{
       gud:{antall:5,dager:21}, barn:{antall:5,dager:21}, mote:{antall:5,dager:21}, kons:{antall:5,dager:42},
-      // Barn og møteplasser fylles opp til 5 linjer med det neste som kommer, inntil 10 uker fram (Torkil 29. november 2026)
       fyll:{antall:5,dager:70}
     },
-    // Tidskritisk: alt som skjer de neste 8 dagene, og påmeldingsfrister de neste 8 dagene, skal stå i hver runde.
-    // Trengs det, kan runden da gå opp til 10 plakater og 120 sekunder. Holder ikke det heller, samles
-    // arrangementene de neste 8 dagene som ikke har egen plakat, på siden «Denne uka i kirka».
     kritisk:{dager:8, maks:10, maksSek:120},
-    // Rekkefølgen plassene fordeles i. Gudstjenester er alltid med.
     prioritet:["gud","feat1","note1","barn","mote","feat2","kons","feat3"],
-    // Samlesider som alltid har plass i runden (gudstjenester er alltid med i tillegg)
     alltid:["barn","mote"]
   };
-  // Ordtelling: overskrift og brødtekst (ikke sted). Klokkeslett og tall telles ikke. Brukes av varighet() og sjekk.js.
   function ordtall(h){
     var tell=function(t){return (t.replace(/<[^>]+>/g,' ').match(/[\wæøåÆØÅ«»0-9.–\u2011-]+/g)||[]).filter(function(w){return /[A-Za-zæøåÆØÅ]/.test(w);}).length;};
     var tittel=(h.match(/<h2>([^<]*)/)||[])[1]||'';
@@ -3039,14 +2963,12 @@ window.Skjerm=(function(){
       .replace(/class="[a-z]+">|<h2>|<p>|<li><b>|<\/b><span>/g,' ');
     return {tittel:tell(tittel), totalt:tell(tekst)};
   }
-  // Ekstra sekunder for tekst over målet: 1 s per påbegynte 6 ord over 20, høyst 2 s (32 ord).
   function ekstraSek(h){
     var O=REGLER.ord, n=ordtall(h).totalt;
     return n<=O.mal?0:Math.ceil((Math.min(n,O.maks)-O.mal)/O.perSek);
   }
   function varighet(h){return (/^<section class="slide" |qrbox|class="prog"/.test(h)?REGLER.sek.lang:REGLER.sek.vanlig)+ekstraSek(h);}
 
-  // ---- Samlesidene for en gitt dato ----
   function lists(now,withDrafts){
     var up=E.filter(function(e){return !e.erstatter&&(withDrafts||!e.utkast)&&dt(e,e.last).getTime()+2*3600e3>now.getTime();}).sort(function(a,b){return dt(a)-dt(b);});
     var days=function(e){return (dt(e)-now)/864e5;};
@@ -3065,10 +2987,7 @@ window.Skjerm=(function(){
     }
     I.gud=gudItems;
     I.kons=up.filter(function(e){return e.cat==="kons";}).filter(within("kons")).slice(0,R.kons.antall);
-    // Barn og møteplasser skal alltid ha plass i runden: er det ingenting de neste 3 ukene, vises de neste som kommer.
     var allBarn=up.filter(function(e){return e.cat==="barn"||e.alsoBarn;}), allMote=up.filter(function(e){return e.cat==="mote"||e.alsoMote;});
-    // Er det færre enn R.fyll.antall linjer de neste 3 ukene, fylles det på med det neste som kommer (inntil R.fyll.dager fram),
-    // så folk ser for eksempel oppstarten etter jul. Påfyllet tar bare med ting som ikke alt står på lista (samme navn før kolon).
     var navn=function(e){return e.title.split(":")[0];};
     var fyllPaa=function(alle,k){
       var L=alle.filter(within(k)).slice(0,R[k].antall), har={};
@@ -3085,23 +3004,16 @@ window.Skjerm=(function(){
     return {S:S,I:I,up:up,days:days};
   }
 
-  // ---- Hele runden på skjermen ----
-  // runde: tellende rundenummer fra skjermsiden. Bestemmer hvem som har plassen som går på omgang.
   function build(now,runde){
     runde=runde||0;
     if(stilleAktiv(now)) return {slides:[],durs:[],omgang:0,next:"",hast:"",stille:stilleSide(now)};
     var L=lists(now,false), S=L.S, RF=REGLER.fremhevet, RK=REGLER.kritisk;
     var snart=function(d){return (d-now)/864e5<=RK.dager;};
-    // Fremhevet: alle som er innenfor horisonten, nærmeste først
     var FE=E.filter(function(e){return e.feat&&!e.utkast&&dt(e,e.last).getTime()+2*3600e3>now.getTime()&&L.days(e)<=(e.dager||(e.cat==="kons"?RF.konsertDager:RF.dager));})
             .sort(function(a,b){return dt(a)-dt(b);});
-    // Påmeldinger med frist, nærmeste frist først
     var NA=NOTES.filter(function(n){return !n.utkast&&now>=ymd(n.from)&&now<new Date(ymd(n.until).getTime()+86399e3);})
             .sort(function(a,b){return ymd(a.until)-ymd(b.until);});
-    // Alle kandidater med nøkkel, innhold og om de er tidskritiske
     var K={}, ekstra=[];
-    // Travel uke: flere kandidater enn faste plasser. Da samles konserter som ikke er tidskritiske på
-    // konsertsiden i stedet for å få egne plakater, og konsertsiden får plass før egen plakat 2.
     var kandidater=1+FE.length+NA.length+["barn","mote","kons"].filter(function(k){return L.I[k].some(function(e){return FE.indexOf(e)<0;});}).length;
     var konsSamlet=false;
     if(kandidater>REGLER.maks-1){
@@ -3113,28 +3025,22 @@ window.Skjerm=(function(){
     var AH=aktivHast(now); if(AH) K.hast={h:hastSlide(AH,now),krit:true};
     FE.forEach(function(e,i){K["feat"+(i+1)]={h:featSlide(e,now),krit:snart(dt(e)),e:e}; if(i>=3) ekstra.push("feat"+(i+1));});
     NA.forEach(function(n,i){K["note"+(i+1)]={h:noteSlide(n,now),krit:snart(ymd(n.until))}; if(i>=1) ekstra.push("note"+(i+1));});
-    // Samlesider: gudstjenester, barn og møteplasser er alltid med; konsertsiden når den har noe uten egen plakat
     var rester={};
     ["barn","mote","kons"].forEach(function(k){
       rester[k]=L.I[k].filter(function(e){return FE.indexOf(e)<0;});
-      // Barn og møteplasser er alltid med (REGLER.alltid); konsertsiden bare når den har noe uten egen plakat
       var alltid=REGLER.alltid.indexOf(k)>=0;
       if(rester[k].length||(alltid&&L.I[k].length)) K[k]={h:S[k],krit:rester[k].some(function(e){return snart(dt(e));}),alltid:alltid};
     });
-    // Fast innhold: det som gjelder nå, uten det som hviler til fordel for et annet
     var fast=FAST.filter(function(f){return !f.utkast&&(!f.until||now<new Date(ymd(f.until).getTime()+864e5));});
     var hviler=fast.map(function(f){return f.hviler;}).filter(Boolean);
     fast=fast.filter(function(f){return hviler.indexOf(f.id)<0;});
-    // hverRunde:true på fast innhold = fast plass i hver runde i stedet for på omgang, også når en ny misjonssak er alene
     fast.filter(function(f){return f.hverRunde;}).forEach(function(f){var k="fast:"+f.id;K[k]={h:fastSlide(f,now),alltid:true};ekstra.push(k);});
     fast=fast.filter(function(f){return !f.hverRunde;});
     var orden=["hast"].concat(prioritet).concat(ekstra).filter(function(k){return K[k];});
     var lengde=function(ks){return ks.reduce(function(a,k){return a+varighet(K[k].h);},0);};
     var krit=orden.filter(function(k){return K[k].krit||K[k].alltid;});
     var maks=REGLER.maks, maksSek=REGLER.maksSek;
-    // For mye tidskritisk for 8 plakater: løft taket til 10 plakater og 120 sekunder
     if(krit.length>maks-1||lengde(krit)>maksSek-REGLER.sek.lang){maks=RK.maks;maksSek=RK.maksSek;}
-    // Fortsatt for mye: samle det som skjer de neste 8 dagene, uten egen plakat, på «Denne uka i kirka»
     if(krit.length>maks||lengde(krit)>maksSek){
       var uka=[], ut=[];
       ["barn","mote","kons"].forEach(function(k){ if(K[k]&&K[k].krit&&!K[k].alltid){ rester[k].forEach(function(e){if(snart(dt(e))&&uka.indexOf(e)<0) uka.push(e);}); ut.push(k);} });
@@ -3145,33 +3051,24 @@ window.Skjerm=(function(){
       orden=["hast"].concat(prioritet).concat(ekstra).concat(Object.keys(K).filter(function(k){return /^uka/.test(k);})).filter(function(k){return K[k];});
       krit=orden.filter(function(k){return K[k].krit||K[k].alltid;});
     }
-    // Fast innhold: en ny misjonssak er alene om plassen i 14 dager
     var fresh=!NEWS.utkast&&NEWS.alene!==false&&dayDiff(now,NEWS.published)<=14;
-    // Fast innhold med lav prioritet kommer halvparten så ofte som resten
     var vanlig=[NEWS.utkast?"":newsSlide()].concat(fast.filter(function(f){return !f.lav;}).map(function(f){return fastSlide(f,now);})).filter(Boolean);
     var lav=fast.filter(function(f){return f.lav;}).map(function(f){return fastSlide(f,now);}).filter(Boolean);
     var fastPool=fresh?[newsSlide()]:vanlig;
-    // Tidskritisk først, så resten etter prioritet. Den siste plassen holdes av til omgang.
     var valgt=krit.slice(), sek=lengde(valgt), faste=maks-1, fasteSek=maksSek-REGLER.sek.vanlig;
     orden.forEach(function(k){
       if(valgt.indexOf(k)<0&&valgt.length<faste&&sek+varighet(K[k].h)<=fasteSek){valgt.push(k);sek+=varighet(K[k].h);}
     });
-    // Det som ikke fikk fast plass, går på omgang. Alt kommer like ofte, unntatt fast innhold med lav prioritet,
-    // som kommer halvparten så ofte.
     var datert=orden.filter(function(k){return valgt.indexOf(k)<0;}).map(function(k){return K[k].h;});
     var rest=datert.concat(fastPool);
     if(lav.length&&!fresh) rest=rest.concat(rest,lav);
     var fri=Math.max(0,Math.min(maks-valgt.length, Math.floor((maksSek-sek)/REGLER.sek.vanlig))), fyll=[], omgang=[];
-    // Samme plakat skal aldri stå to ganger i én runde (lav prioritet dobler listen for å veie omgangen)
     var unik=rest.filter(function(h,i){return rest.indexOf(h)===i;});
     if(unik.length<=fri) fyll=unik;
     else if(fri>0){fyll=unik.slice(0,fri-1);omgang=rest.filter(function(h){return fyll.indexOf(h)<0;});fyll.push(omgang[runde%omgang.length]);}
-    // Fast rekkefølge på skjermen
     var vis=["hast","feat1","gud","note1","barn","feat2","mote","feat3","kons"];
     var rekke=vis.filter(function(k){return valgt.indexOf(k)>=0;}).concat(valgt.filter(function(k){return vis.indexOf(k)<0;}).sort(function(a,b){return (/^uka/.test(a)?0:1)-(/^uka/.test(b)?0:1);}));
     var slides=rekke.map(function(k){return K[k].h;});
-    // dobbel:true: på selve dagen vises den egne plakaten to ganger, med jevn avstand i runden.
-    // Den andre gangen tar plassen som ellers går på omgang, så runden ikke blir lengre.
     rekke.forEach(function(k){
       var e=K[k].e; if(!e||!e.dobbel||dayDiff(dt(e),now)!==0) return;
       fyll=[]; omgang=[];
@@ -3186,9 +3083,6 @@ window.Skjerm=(function(){
     return n?dShort(dt(n)).toLowerCase()+" kl. "+n.t+"  "+n.title:"Se kirken.no for program";
   }
 
-  // ---- Én bestemt plakat, også utkast. Brukes av forhåndsvisningen i stabsmøtet. ----
-  // nøkler: feat:<id> · note:<id> · fast:<id> · nytt · nytt-ny · liste:gud|barn|kons|mote · stille[:<variant>]
-  // Fargeforslag vises med en variant bak: fast:<id>:rose, nytt:rose (variantene står ved FASTVARIANT).
   function vari(v){return v===undefined?undefined:(/^[a-z]+$/.test(v)?v:"");}
   function slide(key,now){
     var p=key.split(":"), e;
@@ -3203,14 +3097,11 @@ window.Skjerm=(function(){
     return "";
   }
 
-  // Alle plakatnøkler, for sjekk.js
   function nokler(){
     return E.filter(function(e){return e.feat;}).map(function(e){return "feat:"+e.id;})
       .concat(NOTES.map(function(n){return "note:"+n.id;})).concat(FAST.map(function(f){return "fast:"+f.id;})).concat(["nytt"]).concat(NEWSNY?["nytt-ny"]:[]).concat(aktivHast(new Date())?["hast"]:[]);
   }
 
-  // ---- Plakatoversikten (plakater.html): hvilke dager hver plakat er med i runden ----
-  // Simulerer runden kl. 12 hver dag fra «fra» og «dager» framover. s:"fast" = i hver runde, "omgang" = på omgang.
   function plan(fra,dager){
     var P={}, keys=nokler().filter(function(k){return k!=="hast";}).concat(["liste:gud","liste:barn","liste:mote","liste:kons"]);
     keys.forEach(function(k){P[k]=[];});
@@ -3229,7 +3120,6 @@ window.Skjerm=(function(){
     }
     return P;
   }
-  // Data om en plakat til oversikten: tittel, type, dato for arrangementet og om den er utkast
   function info(k){
     var p=k.split(":"), e;
     if(p[0]==="feat"){e=E.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Egen plakat",dato:dt(e),utkast:!!e.utkast,dager:e.dager||(e.cat==="kons"?REGLER.fremhevet.konsertDager:REGLER.fremhevet.dager)};}
@@ -3241,19 +3131,12 @@ window.Skjerm=(function(){
     return null;
   }
 
-  // ---- Til fanen «Hast og stille» på gjennomgangssiden. Endrer ingenting på skjermen. ----
-  // hastPlakat: hasteplakaten for en beskjed som ikke er lagt inn i HAST ennå, så den kan vises før den sendes.
-  // kommende: arrangementene de neste dagene, til lista man velger fra når noe avlyses eller endres.
   function hastPlakat(h,now){return h&&h.plakat?hastSlide(h,now):"";}
   function kommende(now,dager){
     return E.filter(function(e){return !e.utkast&&!e.erstatter&&dt(e,e.last).getTime()+2*3600e3>now.getTime()&&(dt(e)-now)/864e5<=dager;})
       .sort(function(a,b){return dt(a)-dt(b);}).map(function(e){return {d:e.d,t:e.t,title:e.title,cat:e.cat};});
   }
 
-  // Tilpasning: en overskrift med et langt ord («Trondheimsolistene») kan bli bredere enn kolonnen sin.
-  // Da krympes skriften til ordet får plass, ned til TILPASS.minst av vanlig størrelse.
-  // Skjermen i våpenhuset tegner overskriftene bredere enn en vanlig nettleser, så dette må måles der plakaten vises.
-  // Kjører av seg selv på alle sidene (skjermen, gjennomgangssiden, plakatoversikten) hver gang en plakat tegnes.
   var TILPASS={minst:0.6,steg:0.03};
   function tilpass(rot){
     var hs=(rot||document).querySelectorAll(".stage .slide h2");
@@ -3291,10 +3174,8 @@ window.Skjerm=(function(){
     clearTimeout(timer);
     timer=setTimeout(function(){ if(i+1>=count){runde++;render();} else show(i+1); },dur);
   }
-  // Tegnes på nytt ved starten av hver runde: utløpte plakater forsvinner, og den vekslende plassen går videre
   function render(){
     var now=new Date(), r=Skjerm.build(now,runde);
-    // Stillemodus (eller forhåndsvisning med ?stille i adressen): bare lyset og gudstjenestene, ingen runde
     if(r.stille||/[?&]stille/.test(location.search)){
       clearTimeout(timer); stage.classList.add("stillemodus");
       var v=(location.search.match(/[?&]stille=(\w+)/)||[])[1];
