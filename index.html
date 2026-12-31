@@ -2684,10 +2684,10 @@ window.Skjerm=(function(){
   function stilleSide(now,variant){
     variant=variant===undefined?STILLEVARIANT:variant;
     var g=E.filter(function(e){return e.cat==="gud"&&!e.utkast&&!e.erstatter&&dt(e)>now;}).sort(function(a,b){return dt(a)-dt(b);}).slice(0,3);
-    return '<section class="stille'+(variant?' '+(STILLEKLASSE[variant]||variant):'')+'">'+(variant==="uten"?'':'<div class="lys" aria-hidden="true"><div class="glod"></div><div class="flamme"><i></i></div><div class="veke"></div><div class="stamme"></div></div>')+
-      '<div class="tekst"><div class="avs">'+'<svg class="fisk" aria-hidden="true" viewBox="0 0 679 544" fill="none" stroke="currentColor" stroke-width="22" stroke-miterlimit="10"><path d="M268 0V544M138 121H398"/><path d="M665 470C460 150 170 165 14 335C170 505 460 518 665 205"/><ellipse cx="272" cy="332" rx="122" ry="124"/></svg>'+'<span>Byåsen kirke</span></div><h2>Velkommen til gudstjeneste</h2><ol>'+
-      g.map(function(e){var x=dt(e);return '<li><b>'+DAYL[x.getDay()]+' '+x.getDate()+'. '+MONL[x.getMonth()]+'</b><span>kl. '+esc(e.t)+' · '+esc(e.title)+(!hjemme(e.place)&&!delerOrd(e.title,e.place)?' · '+esc(e.place):'')+'</span></li>';}).join("")+
-      '</ol></div></section>';
+    return '<section class="stille'+(variant?' '+(STILLEKLASSE[variant]||variant):'')+'">'+(variant==="uten"?'':'<div class="lys" aria-hidden="true"><div class="glod"><\/div><div class="flamme"><i><\/i><\/div><div class="veke"><\/div><div class="stamme"><\/div><\/div>')+
+      '<div class="tekst"><div class="avs">'+'<svg class="fisk" aria-hidden="true" viewBox="0 0 679 544" fill="none" stroke="currentColor" stroke-width="22" stroke-miterlimit="10"><path d="M268 0V544M138 121H398"/><path d="M665 470C460 150 170 165 14 335C170 505 460 518 665 205"/><ellipse cx="272" cy="332" rx="122" ry="124"/><\/svg>'+'<span>Byåsen kirke<\/span><\/div><h2>Velkommen til gudstjeneste<\/h2><ol>'+
+      g.map(function(e){var x=dt(e);return '<li><b>'+DAYL[x.getDay()]+' '+x.getDate()+'. '+MONL[x.getMonth()]+'<\/b><span>kl. '+esc(e.t)+' · '+esc(e.title)+(!hjemme(e.place)&&!delerOrd(e.title,e.place)?' · '+esc(e.place):'')+'<\/span><\/li>';}).join("")+
+      '<\/ol><\/div><\/section>';
   }
   function aktivHast(now){
     var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -2728,7 +2728,7 @@ window.Skjerm=(function(){
      text:"Vi møtes hver tirsdag kl. 11.30–13.30. Ta gjerne med en venn!",
      prog:[["12. januar","Åpen kafé med god mat"],["19. januar","Hyggestund med nyttårsfest"]],
      img:"bilder/kafe.jpg",credit:"Foto: Byåsen kirke"},
-    {id:"konfirmanttreff",until:"2027-02-11",liten:true,kicker:"Bli frivillig · torsdag 11. februar kl. 16.30–18.30",title:"Følg konfirmantene til Nidarosdomen",
+    {id:"konfirmanttreff",until:"2027-02-11",liten:true,langOk:true,kicker:"Bli frivillig · torsdag 11. februar kl. 16.30–18.30",title:"Følg konfirmantene til Nidarosdomen",
      text:"Konfirmanter fra flere menigheter samles til treff i domen. Vi trenger frivillige til å følge våre konfirmanter i smågrupper. Kontakt undervisningsleder Sigrid Egtvedt, e-post SE754@kirken.no, eller en av de andre ansatte.",
      img:"bilder/konfirmanttreff.jpg",credit:"Foto: kirken.no, fra et tidligere treff"}
   ];
@@ -2751,7 +2751,7 @@ window.Skjerm=(function(){
   function dLong(x){return DAYL[x.getDay()]+" "+x.getDate()+". "+MONL[x.getMonth()];}
   function qr(url){
     if(typeof qrcode!=="function") return "";
-    try{var q=qrcode(0,"M");q.addData(url);q.make();return '<div class="qrbox">'+q.createSvgTag({cellSize:4,margin:0,scalable:true})+'</div>';}catch(err){return "";}
+    try{var q=qrcode(0,"M");q.addData(url);q.make();return '<div class="qrbox">'+q.createSvgTag({cellSize:4,margin:0,scalable:true})+'<\/div>';}catch(err){return "";}
   }
   var ICON={
     gud:'<path d="M24 6v36M13 17h22"/>',
@@ -2761,8 +2761,8 @@ window.Skjerm=(function(){
     heart:'<path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z"/>',
     globe:'<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="7" ry="17"/><path d="M7 24h34"/>'
   };
-  function icon(k){return '<svg viewBox="0 0 48 48" aria-hidden="true">'+ICON[k]+'</svg>';}
-  function mark(k){return '<div class="mark">'+icon(k)+'</div>';}
+  function icon(k){return '<svg viewBox="0 0 48 48" aria-hidden="true">'+ICON[k]+'<\/svg>';}
+  function mark(k){return '<div class="mark">'+icon(k)+'<\/div>';}
   function candles(now){
     var lit=ADVENT.filter(function(d){return d<=now;}).length,h="";
     for(var k=0;k<4;k++){
@@ -2771,7 +2771,7 @@ window.Skjerm=(function(){
       if(k<lit) h+='<ellipse cx="'+(x+5)+'" cy="13" rx="3.6" ry="6.5" fill="#ffd35a"/>';
     }
     var txt=lit?lit+". søndag i advent":"Advent begynner 29. november";
-    return '<div class="candles"><svg viewBox="0 0 88 62" aria-hidden="true">'+h+'</svg><small>'+txt+'</small></div>';
+    return '<div class="candles"><svg viewBox="0 0 88 62" aria-hidden="true">'+h+'<\/svg><small>'+txt+'<\/small><\/div>';
   }
   function mid(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate());}
   function dayDiff(x,now){return Math.round((mid(x)-mid(now))/864e5);}
@@ -2798,20 +2798,20 @@ window.Skjerm=(function(){
             '<circle cx="'+cx+'" cy="64" r="11" fill="rgba(255,255,255,.16)"/>';
       }
       return '<div class="art-top"><svg viewBox="0 0 1000 90" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="3.2">'+
-             '<path stroke="rgba(0,0,0,.24)" d="'+P[0]+'"/><path stroke="rgba(0,0,0,.12)" d="'+P[1]+'"/><path stroke="rgba(255,255,255,.14)" d="'+P[2]+'"/></g>'+bb+'</svg></div>';
+             '<path stroke="rgba(0,0,0,.24)" d="'+P[0]+'"/><path stroke="rgba(0,0,0,.12)" d="'+P[1]+'"/><path stroke="rgba(255,255,255,.14)" d="'+P[2]+'"/><\/g>'+bb+'<\/svg><\/div>';
     },
     gaver:function(){
       var h='M150 108C122 90 108 75 108 60a21 21 0 0 1 42-6a21 21 0 0 1 42 6c0 15-14 30-42 48z';
       return '<svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'+
-        '<g transform="rotate(-12 150 78)"><path d="'+h+'"/><path d="'+h+'" transform="translate(150 78) scale(.78) translate(-150 -78)" stroke-dasharray=".5 7"/></g>'+
+        '<g transform="rotate(-12 150 78)"><path d="'+h+'"/><path d="'+h+'" transform="translate(150 78) scale(.78) translate(-150 -78)" stroke-dasharray=".5 7"/><\/g>'+
         '<path d="M20 86h92v76H20zM14 70h104v16H14zM66 70v92M66 70c-16-22-36-12-26-2s26 2 26 2zm0 0c16-22 36-12 26-2s-26 2-26 2z"/>'+
-        '<path d="M106 118h70v44h-70zM102 106h78v12h-78zM141 106v56M141 106c-11-15-26-8-18-1s18 1 18 1zm0 0c11-15 26-8 18-1s-18 1-18 1z"/></svg>';
+        '<path d="M106 118h70v44h-70zM102 106h78v12h-78zM141 106v56M141 106c-11-15-26-8-18-1s18 1 18 1zm0 0c11-15 26-8 18-1s-18 1-18 1z"/><\/svg>';
     },
     bjeller:function(){
       var bell='<path d="M0 0c-15 0-23 13-23 31v17l-9 11h64l-9-11V31C23 13 15 0 0 0z"/><circle cy="66" r="6"/>';
       return '<svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'+
-        '<path d="M100 50L66 74M100 50l34 24"/><g transform="translate(64 74) rotate(-20)">'+bell+'</g><g transform="translate(136 74) rotate(20)">'+bell+'</g>'+
-        '<path d="M100 46c-10-16-30-18-30-6s20 8 30 6zm0 0c10-16 30-18 30-6s-20 8-30 6z"/></svg>';
+        '<path d="M100 50L66 74M100 50l34 24"/><g transform="translate(64 74) rotate(-20)">'+bell+'<\/g><g transform="translate(136 74) rotate(20)">'+bell+'<\/g>'+
+        '<path d="M100 46c-10-16-30-18-30-6s20 8 30 6zm0 0c10-16 30-18 30-6s-20 8-30 6z"/><\/svg>';
     },
     skog:function(){
       var r=rnd(5),h="",x,w,ht,y0=160,k;
@@ -2820,19 +2820,19 @@ window.Skjerm=(function(){
         for(var j=0;j<3;j++){var top=y0-ht+j*ht*.28,bot=y0-ht*(.42-j*.21);k+='M'+(x+w/2).toFixed(0)+' '+top.toFixed(0)+'L'+(x+w*(.5+.18+j*.16)).toFixed(0)+' '+bot.toFixed(0)+'H'+(x+w*(.5-.18-j*.16)).toFixed(0)+'Z';}
         h+='<path d="'+k+'"/>';
       }
-      return '<div class="art-bot"><svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" opacity=".13">'+h+'</g></svg></div>';
+      return '<div class="art-bot"><svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" opacity=".13">'+h+'<\/g><\/svg><\/div>';
     },
     mote:function(){
       return '<svg viewBox="0 0 72 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
         '<path d="M24 22c-3-4 3-6 0-10s3-6 0-9M34 22c-3-4 3-6 0-10s3-6 0-9M44 22c-3-4 3-6 0-10s3-6 0-9"/>'+
         '<path d="M12 30h44v14a22 22 0 0 1-44 0z"/><path d="M56 34h5a8 8 0 0 1 0 16h-6"/><path d="M4 72h60"/>'+
-        '</svg>';
+        '<\/svg>';
     },
     krystall:function(){
       var arm='<path d="M0 0V-92M0-30l-18-16M0-30l18-16M0-58l-14-12M0-58l14-12M0-80l-8-8M0-80l8-8"/>', g="";
-      for(var i=0;i<6;i++) g+='<g transform="rotate('+(i*60)+')">'+arm+'</g>';
+      for(var i=0;i<6;i++) g+='<g transform="rotate('+(i*60)+')">'+arm+'<\/g>';
       return '<div class="art-krystall"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".12">'+g+
-        '<circle r="10"/></g></svg></div>';
+        '<circle r="10"/><\/g><\/svg><\/div>';
     },
     advent:function(e){
       var n=e?ADVENT.filter(function(d){return d<=dt(e);}).length:4, h="";
@@ -2842,7 +2842,7 @@ window.Skjerm=(function(){
         h+=k<n?'<path d="M'+x+' 62c-7-8-5-16 0-24 5 8 7 16 0 24z" fill="currentColor"/>':'<path d="M'+x+' 70v-6"/>';
       }
       return '<svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'+h+
-        '<path d="M8 136h184M22 136c0 14 10 22 24 22h108c14 0 24-8 24-22"/></svg>';
+        '<path d="M8 136h184M22 136c0 14 10 22 24 22h108c14 0 24-8 24-22"/><\/svg>';
     },
     barn:function(){
       return '<svg viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
@@ -2850,7 +2850,7 @@ window.Skjerm=(function(){
         '<path d="M40 70C40 62 50 60 64 60H76L84 27C85 21 92 19 99 22C105 25 104 31 98 31H92L87 63C89 68 89 72 86 76V96H81V80H76V96H71V80H56V96H51V80H46V96H41V78C38 76 38 72 40 70Z"/>'+
         '<path d="M40 70c-4 2-6 6-6 12M88 22l-1-7M95 21l1-7M86 26c-4-1-6 1-6 3"/><circle cx="87" cy="13" r="1.8"/><circle cx="96" cy="12" r="1.8"/><circle cx="96" cy="25" r=".7"/>'+
         '<circle cx="57" cy="68" r="2.4"/><circle cx="68" cy="71" r="2"/><circle cx="84" cy="44" r="1.8"/>'+
-        '</svg>';
+        '<\/svg>';
     },
     tre:function(){
       var cx=260, T=[[40,150,74],[104,246,114],[178,346,156],[262,452,200]], f="";
@@ -2860,7 +2860,7 @@ window.Skjerm=(function(){
       var lag=function(d){return '<path d="'+d+'" transform="translate(5 6)" fill="#e3ddd0"/><path d="'+d+'" transform="translate(-3 -3)" fill="#fcfaf6"/><path d="'+d+'" fill="#efebe2"/>';};
       var st=[],r;for(var i=0;i<10;i++){r=i%2?9:22;st.push((cx+r*Math.sin(i*Math.PI/5)).toFixed(1)+' '+(30-r*Math.cos(i*Math.PI/5)).toFixed(1));}
       return '<div class="art-tre"><svg viewBox="0 0 520 492" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+lag(f)+lag(kuler)+
-        lag('M'+st.join("L")+'Z')+'</svg></div>';
+        lag('M'+st.join("L")+'Z')+'<\/svg><\/div>';
     },
     middag:function(){
       return '<svg viewBox="0 0 160 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+
@@ -2868,21 +2868,21 @@ window.Skjerm=(function(){
         '<circle cx="80" cy="76" r="37"/>'+
         '<path d="M22 46v16a5 5 0 0 0 10 0V46M27 46v16M27 67v41"/>'+
         '<path d="M138 46c-8 5-9 22-8 32h8zM138 78v30"/>'+
-        '</svg>';
+        '<\/svg>';
     }
   };
 
   function row(e,now,farge){
-    var x=dt(e),n=dayDiff(x,now),tag=n<=0?'<span class="tag">I dag</span>':n===1?'<span class="tag">I morgen</span>':'';
+    var x=dt(e),n=dayDiff(x,now),tag=n<=0?'<span class="tag">I dag<\/span>':n===1?'<span class="tag">I morgen<\/span>':'';
     var k=farge&&CAT[e.cat]?CAT[e.cat]:null;
-    return '<li'+(k?' style="--c:'+(k.cat==="barn"||e.cat==="barn"?"#b37a00":k.c)+'"':'')+'><span class="num">'+x.getDate()+'</span><span class="wd">'+DAYS[x.getDay()]+'<span>'+MON[x.getMonth()]+'</span></span><div class="what"><h3>'+
-      esc(e.title)+tag+'</h3><p><b>kl. '+esc(e.tt||e.t)+'</b>'+esc([e.note,hjemme(e.place)||e.place===e.note?"":e.place].filter(Boolean).map(function(x){return " · "+x;}).join(""))+'</p></div></li>';
+    return '<li'+(k?' style="--c:'+(k.cat==="barn"||e.cat==="barn"?"#b37a00":k.c)+'"':'')+'><span class="num">'+x.getDate()+'<\/span><span class="wd">'+DAYS[x.getDay()]+'<span>'+MON[x.getMonth()]+'<\/span><\/span><div class="what"><h3>'+
+      esc(e.title)+tag+'<\/h3><p><b>kl. '+esc(e.tt||e.t)+'<\/b>'+esc([e.note,hjemme(e.place)||e.place===e.note?"":e.place].filter(Boolean).map(function(x){return " · "+x;}).join(""))+'<\/p><\/div><\/li>';
   }
   function listSlide(name,sub,c,on,items,extra,now,farge,tom){
     if(!items.length&&!tom) return "";
-    return '<section class="slide" style="--c:'+c+(on?';--on:'+on:'')+'"><aside class="panel"><div class="kicker">Byåsen kirke</div><h2>'+
-      esc(name)+'</h2><p class="sub">'+esc(sub)+'</p>'+(extra||'')+'</aside><ol class="rows" style="--c:'+(on?'var(--ink)':c)+'">'+
-      items.map(function(e){return row(e,now,farge);}).join("")+'</ol></section>';
+    return '<section class="slide" style="--c:'+c+(on?';--on:'+on:'')+'"><aside class="panel"><div class="kicker">Byåsen kirke<\/div><h2>'+
+      esc(name)+'<\/h2><p class="sub">'+esc(sub)+'<\/p>'+(extra||'')+'<\/aside><ol class="rows" style="--c:'+(on?'var(--ink)':c)+'">'+
+      items.map(function(e){return row(e,now,farge);}).join("")+'<\/ol><\/section>';
   }
   function hastSlide(h,now){
     var P=h.plakat, k=CAT[P.cat]||CAT.mote;
@@ -2891,21 +2891,21 @@ window.Skjerm=(function(){
       if(P.titler&&P.titler.length) return P.titler.some(function(t){return e.title.toLowerCase().indexOf(t.toLowerCase())>=0;});
       return e.cat===P.cat||(P.cat==="barn"&&e.alsoBarn)||(P.cat==="mote"&&e.alsoMote);
     }).sort(function(a,b){return dt(a)-dt(b);}).slice(0,4);
-    var art=ART[P.cat]?'<div class="art '+P.cat+'">'+ART[P.cat]()+'</div>':'';
+    var art=ART[P.cat]?'<div class="art '+P.cat+'">'+ART[P.cat]()+'<\/div>':'';
     return listSlide(P.tittel,P.tekst,k.c,k.on,items,art,now,false,true)
-      .replace('<div class="kicker">Byåsen kirke</div>','<div class="kicker">'+esc((P.kicker||"Beskjed")+" · "+(dayDiff(ymd(h.til),now)<=0?"i dag":dShort(ymd(h.til)).toLowerCase()))+'</div>')
+      .replace('<div class="kicker">Byåsen kirke<\/div>','<div class="kicker">'+esc((P.kicker||"Beskjed")+" · "+(dayDiff(ymd(h.til),now)<=0?"i dag":dShort(ymd(h.til)).toLowerCase()))+'<\/div>')
       .replace('<section class="slide"','<section class="slide hastplakat"');
   }
   function featSlide(e,now){
     var k=CAT[e.cat],x=dt(e),code=e.qr?qr(e.qr):"",cls="slide feat"+(e.art?" "+e.art:"")+(e.img?" bilde":"");
-    var date='<div class="big"><b>'+x.getDate()+'</b><span>'+MON[x.getMonth()]+'</span><em>'+DAYL[x.getDay()]+' kl. '+esc(e.tt||e.t)+'</em></div>';
-    var qrd=code?'<div class="qrw">'+code+'<div class="qrtxt">'+esc(e.qrtxt||"Skann for billetter")+'</div></div>':'';
-    var side=e.img?'<div class="side"><div class="pic"><img src="'+esc(e.img)+'" alt="">'+(e.credit?'<span class="cred">'+esc(e.credit)+'</span>':'')+'</div><div class="when">'+date+qrd+'</div></div>'
-                  :'<div class="side">'+date+qrd+'</div>';
-    var prog=e.prog?'<ul class="prog">'+e.prog.map(function(p){return '<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>';}).join("")+'</ul>':'';
-    return '<section class="'+cls+'" style="--c:'+k.c+(k.on?';--on:'+k.on:'')+'">'+(e.relieff&&ART[e.relieff]?ART[e.relieff]():'')+(e.art&&ART[e.art]?ART[e.art]():'')+(e.pynt&&!e.qr&&!e.img?'<div class="art-hj">'+ART[e.pynt](e)+'</div>':'')+'<div class="main"><div class="kicker">'+
-      esc(e.cat==="gud"?"Gudstjeneste":e.cat==="kons"?"Konsert":"Byåsen kirke")+'<span class="chip">'+rel(x,now)+'</span></div><h2>'+
-      esc(e.title)+'</h2>'+((e.lead||e.note)?'<p class="lead">'+esc(e.lead||e.note)+'</p>':'')+prog+'<div class="place">'+(hjemme(e.place)?esc(e.hint||"Byåsen kirke"):esc(e.place+(e.hint?" · "+e.hint:"")))+'</div></div>'+side+'</section>';
+    var date='<div class="big"><b>'+x.getDate()+'<\/b><span>'+MON[x.getMonth()]+'<\/span><em>'+DAYL[x.getDay()]+' kl. '+esc(e.tt||e.t)+'<\/em><\/div>';
+    var qrd=code?'<div class="qrw">'+code+'<div class="qrtxt">'+esc(e.qrtxt||"Skann for billetter")+'<\/div><\/div>':'';
+    var side=e.img?'<div class="side"><div class="pic"><img src="'+esc(e.img)+'" alt="">'+(e.credit?'<span class="cred">'+esc(e.credit)+'<\/span>':'')+'<\/div><div class="when">'+date+qrd+'<\/div><\/div>'
+                  :'<div class="side">'+date+qrd+'<\/div>';
+    var prog=e.prog?'<ul class="prog">'+e.prog.map(function(p){return '<li><b>'+esc(p[0])+'<\/b><span>'+esc(p[1])+'<\/span><\/li>';}).join("")+'<\/ul>':'';
+    return '<section class="'+cls+'" style="--c:'+k.c+(k.on?';--on:'+k.on:'')+'">'+(e.relieff&&ART[e.relieff]?ART[e.relieff]():'')+(e.art&&ART[e.art]?ART[e.art]():'')+(e.pynt&&!e.qr&&!e.img?'<div class="art-hj">'+ART[e.pynt](e)+'<\/div>':'')+'<div class="main"><div class="kicker">'+
+      esc(e.cat==="gud"?"Gudstjeneste":e.cat==="kons"?"Konsert":"Byåsen kirke")+'<span class="chip">'+rel(x,now)+'<\/span><\/div><h2>'+
+      esc(e.title)+'<\/h2>'+((e.lead||e.note)?'<p class="lead">'+esc(e.lead||e.note)+'<\/p>':'')+prog+'<div class="place">'+(hjemme(e.place)?esc(e.hint||"Byåsen kirke"):esc(e.place+(e.hint?" · "+e.hint:"")))+'<\/div><\/div>'+side+'<\/section>';
   }
   function fristTekst(N,left){
     var u=ymd(N.until), d=u.getDate()+". "+["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"][u.getMonth()];
@@ -2913,17 +2913,17 @@ window.Skjerm=(function(){
   }
   function noteSlide(N,now){
     var left=dayDiff(ymd(N.until),now);
-    var badge='<div class="badge"><b'+(left<=0?' class="txt"':'')+'>'+(left<=0?"I dag":left)+'</b><span>'+(left<=0?"siste frist<br>for påmelding":(left===1?"dag igjen":"dager igjen")+"<br>å melde seg på")+'</span></div>';
-    return '<section class="slide note'+(N.art?' medart':'')+'">'+(N.relieff&&ART[N.relieff]?ART[N.relieff]():'')+'<div class="main"><div class="kicker'+(N.nedtelling?' frist':'')+'">'+esc(N.nedtelling?fristTekst(N,left):(N.kicker||"Påmelding"))+'</div><h2>'+esc(N.title)+'</h2><p>'+esc(N.text)+
-      '</p><p class="act">'+esc(N.act)+'</p></div>'+(N.art&&ART[N.art]?'<div class="nside"><div class="nart">'+ART[N.art]()+'</div>'+badge+'</div>':badge)+'</section>';
+    var badge='<div class="badge"><b'+(left<=0?' class="txt"':'')+'>'+(left<=0?"I dag":left)+'<\/b><span>'+(left<=0?"siste frist<br>for påmelding":(left===1?"dag igjen":"dager igjen")+"<br>å melde seg på")+'<\/span><\/div>';
+    return '<section class="slide note'+(N.art?' medart':'')+'">'+(N.relieff&&ART[N.relieff]?ART[N.relieff]():'')+'<div class="main"><div class="kicker'+(N.nedtelling?' frist':'')+'">'+esc(N.nedtelling?fristTekst(N,left):(N.kicker||"Påmelding"))+'<\/div><h2>'+esc(N.title)+'<\/h2><p>'+esc(N.text)+
+      '<\/p><p class="act">'+esc(N.act)+'<\/p><\/div>'+(N.art&&ART[N.art]?'<div class="nside"><div class="nart">'+ART[N.art]()+'<\/div>'+badge+'<\/div>':badge)+'<\/section>';
   }
   function newsSlide(variant,N){
     N=N||NEWS;
     variant=variant===undefined?FASTVARIANT:variant;
-    var ph=N.img?'<div class="photo img"><img src="'+esc(N.img)+'" alt=""><span class="cred">'+esc(N.credit||"")+'</span></div>':'<div class="photo">'+esc(N.photo||"")+'</div>';
+    var ph=N.img?'<div class="photo img"><img src="'+esc(N.img)+'" alt=""><span class="cred">'+esc(N.credit||"")+'<\/span><\/div>':'<div class="photo">'+esc(N.photo||"")+'<\/div>';
     return '<section class="slide fast nytt'+(variant?' '+variant:'')+'">'+ph+'<div class="main"><div class="kicker">'+esc(N.kicker)+
-      '</div><h2>'+esc(N.title)+'</h2><p>'+esc(N.text)+'</p><div class="src">'+esc(N.src)+'</div></div><div class="side">'+
-      (qr(N.url)||'<div class="ico">'+icon("globe")+'</div>')+'<div class="qrtxt">Les hele saken</div></div></section>';
+      '<\/div><h2>'+esc(N.title)+'<\/h2><p>'+esc(N.text)+'<\/p><div class="src">'+esc(N.src)+'<\/div><\/div><div class="side">'+
+      (qr(N.url)||'<div class="ico">'+icon("globe")+'<\/div>')+'<div class="qrtxt">Les hele saken<\/div><\/div><\/section>';
   }
   function nesteGang(title,now){
     return E.filter(function(e){return e.title===title&&!e.utkast&&dt(e,e.last).getTime()>now.getTime();})[0];
@@ -2932,13 +2932,13 @@ window.Skjerm=(function(){
     variant=variant===undefined?FASTVARIANT:variant;
     var kicker=fa.kicker;
     if(fa.neste){var n=nesteGang(fa.neste,now||new Date());if(!n) return "";kicker="Neste gang "+dLong(dt(n)).toLowerCase()+" kl. "+(n.tt||n.t)+(hjemme(n.place)?"":" · "+n.place);}
-    var ph=fa.img?'<div class="photo img"><img src="'+esc(fa.img)+'" alt=""><span class="cred">'+esc(fa.credit||"")+'</span></div>':'';
-    if(fa.img&&fa.img2) ph='<div class="toBilder">'+ph+'<div class="photo img"><img src="'+esc(fa.img2)+'" alt=""></div></div>';
-    var prog=fa.prog?'<ul class="prog">'+fa.prog.map(function(p){return '<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>';}).join("")+'</ul>':'';
-    var side=(fa.img&&!fa.qr)?'':(fa.photo&&!fa.img)?'<div class="photo">'+esc(fa.photo)+'</div>':
-      '<div class="side">'+(qr(fa.qr)||'<div class="ico">'+icon("heart")+'</div>')+'<div class="qrtxt">'+esc(fa.qrtxt)+'</div></div>';
-    return '<section class="slide fast'+(fa.img?' medbilde':'')+(fa.img&&!fa.qr&&!fa.liten?' stort':'')+(variant?' '+variant:'')+'">'+ph+'<div class="main"><div class="kicker">'+esc(kicker)+'</div><h2>'+esc(fa.title)+'</h2><p>'+esc(fa.text)+'</p>'+prog+
-      '</div>'+side+'</section>';
+    var ph=fa.img?'<div class="photo img"><img src="'+esc(fa.img)+'" alt=""><span class="cred">'+esc(fa.credit||"")+'<\/span><\/div>':'';
+    if(fa.img&&fa.img2) ph='<div class="toBilder">'+ph+'<div class="photo img"><img src="'+esc(fa.img2)+'" alt=""><\/div><\/div>';
+    var prog=fa.prog?'<ul class="prog">'+fa.prog.map(function(p){return '<li><b>'+esc(p[0])+'<\/b><span>'+esc(p[1])+'<\/span><\/li>';}).join("")+'<\/ul>':'';
+    var side=(fa.img&&!fa.qr)?'':(fa.photo&&!fa.img)?'<div class="photo">'+esc(fa.photo)+'<\/div>':
+      '<div class="side">'+(qr(fa.qr)||'<div class="ico">'+icon("heart")+'<\/div>')+'<div class="qrtxt">'+esc(fa.qrtxt)+'<\/div><\/div>';
+    return '<section class="slide fast'+(fa.img?' medbilde':'')+(fa.img&&!fa.qr&&!fa.liten?' stort':'')+(variant?' '+variant:'')+'">'+ph+'<div class="main"><div class="kicker">'+esc(kicker)+'<\/div><h2>'+esc(fa.title)+'<\/h2><p>'+esc(fa.text)+'<\/p>'+prog+
+      '<\/div>'+side+'<\/section>';
   }
 
   var REGLER={
@@ -2958,7 +2958,7 @@ window.Skjerm=(function(){
   function ordtall(h){
     var tell=function(t){return (t.replace(/<[^>]+>/g,' ').match(/[\wæøåÆØÅ«»0-9.–\u2011-]+/g)||[]).filter(function(w){return /[A-Za-zæøåÆØÅ]/.test(w);}).length;};
     var tittel=(h.match(/<h2>([^<]*)/)||[])[1]||'';
-    var tekst=['<h2>[^<]*','class="lead">[^<]*','<p>[^<]*','class="act">[^<]*','<li><b>[^<]*</b><span>[^<]*']
+    var tekst=['<h2>[^<]*','class="lead">[^<]*','<p>[^<]*','class="act">[^<]*','<li><b>[^<]*<\/b><span>[^<]*']
       .map(function(r){return (h.match(new RegExp(r,'g'))||[]).join(' ');}).join(' ')
       .replace(/class="[a-z]+">|<h2>|<p>|<li><b>|<\/b><span>/g,' ');
     return {tittel:tell(tittel), totalt:tell(tekst)};
@@ -2998,9 +2998,9 @@ window.Skjerm=(function(){
     I.barn=fyllPaa(allBarn,"barn"); I.mote=fyllPaa(allMote,"mote");
     var kqr=I.kons.length?qr("https://www.hoopla.no"):"";
     S.gud=listSlide(gName,gSub,gC,null,I.gud,gExtra,now);
-    S.barn=listSlide(CAT.barn.name,CAT.barn.sub,CAT.barn.c,CAT.barn.on,I.barn,'<div class="art barn">'+ART.barn()+'</div>',now);
-    S.kons=listSlide(CAT.kons.name,CAT.kons.sub,CAT.kons.c,null,I.kons,kqr?'<div class="qr">'+kqr+'<div class="qrtxt">Billetter og<br>mer informasjon</div></div>':mark("kons"),now);
-    S.mote=listSlide(CAT.mote.name,CAT.mote.sub,CAT.mote.c,null,I.mote,'<div class="art mote">'+ART.mote()+'</div>',now);
+    S.barn=listSlide(CAT.barn.name,CAT.barn.sub,CAT.barn.c,CAT.barn.on,I.barn,'<div class="art barn">'+ART.barn()+'<\/div>',now);
+    S.kons=listSlide(CAT.kons.name,CAT.kons.sub,CAT.kons.c,null,I.kons,kqr?'<div class="qr">'+kqr+'<div class="qrtxt">Billetter og<br>mer informasjon<\/div><\/div>':mark("kons"),now);
+    S.mote=listSlide(CAT.mote.name,CAT.mote.sub,CAT.mote.c,null,I.mote,'<div class="art mote">'+ART.mote()+'<\/div>',now);
     return {S:S,I:I,up:up,days:days};
   }
 
@@ -3124,7 +3124,7 @@ window.Skjerm=(function(){
     var p=k.split(":"), e;
     if(p[0]==="feat"){e=E.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Egen plakat",dato:dt(e),utkast:!!e.utkast,dager:e.dager||(e.cat==="kons"?REGLER.fremhevet.konsertDager:REGLER.fremhevet.dager)};}
     if(p[0]==="note"){e=NOTES.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Påmelding med frist",fra:ymd(e.from),til:ymd(e.until),utkast:!!e.utkast};}
-    if(p[0]==="fast"){e=FAST.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Fast innhold",til:e.until?ymd(e.until):null,utkast:!!e.utkast};}
+    if(p[0]==="fast"){e=FAST.filter(function(x){return x.id===p[1];})[0];return e&&{tittel:e.title,type:"Fast innhold",til:e.until?ymd(e.until):null,utkast:!!e.utkast,langOk:!!e.langOk};}
     if(p[0]==="nytt") return {tittel:NEWS.title,type:"Nytt fra misjonsprosjektet",utkast:!!NEWS.utkast};
     if(p[0]==="nytt-ny") return NEWSNY&&{tittel:NEWSNY.title,type:"Nytt fra misjonsprosjektet",utkast:true};
     if(p[0]==="liste") return {tittel:"Samleside: "+CAT[p[1]].name,type:"Samleside",utkast:false};
